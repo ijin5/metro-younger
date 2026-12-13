@@ -1,0 +1,324 @@
+{
+  "top": {
+    "n": 23,
+    "countries": 23,
+    "younger_end": 19,
+    "judge_1": [
+      12,
+      8,
+      3
+    ],
+    "judge_05": [
+      15,
+      2,
+      6
+    ],
+    "judge_2": [
+      8,
+      14,
+      1
+    ],
+    "median_od": -1.0387277814126321,
+    "median_o1": -2.1303688872387063,
+    "tdr_lower_end": 23,
+    "tdr_judge_1": [
+      12,
+      5,
+      6
+    ],
+    "w_med": 1.3902723078578032,
+    "e_med": -2.2595636187120682,
+    "k_med": -1.1549592876998485,
+    "w_pos": 13,
+    "e_pos": 9,
+    "k_pos": 9,
+    "rel_neg": 13,
+    "w_dominant": 6,
+    "within": {
+      "countries": 20,
+      "top_lower": 12,
+      "exceptions": [
+        "베를린",
+        "마드리드",
+        "런던",
+        "마닐라",
+        "요하네스버그",
+        "보고타",
+        "뉴욕",
+        "멕시코시티"
+      ],
+      "median_gap": -0.6701493955100308,
+      "w_higher": 10
+    },
+    "slope": 0.047145712169406676,
+    "slope_ci": [
+      -0.2274551674069222,
+      0.37410940603925746
+    ],
+    "share_od_rho": 0.11067193675889328,
+    "share_od_ci": [
+      -0.30632411067193677,
+      0.5019762845849802
+    ]
+  },
+  "top_comparable": {
+    "n": 11,
+    "countries": 11,
+    "younger_end": 9,
+    "judge_1": [
+      7,
+      2,
+      2
+    ],
+    "judge_05": [
+      8,
+      1,
+      2
+    ],
+    "judge_2": [
+      5,
+      5,
+      1
+    ],
+    "median_od": -1.449275100704682,
+    "median_o1": -4.152403886748715,
+    "tdr_lower_end": 11,
+    "tdr_judge_1": [
+      8,
+      1,
+      2
+    ],
+    "w_med": 2.4661213302419966,
+    "e_med": -3.759082715625857,
+    "k_med": -3.087507507955636,
+    "w_pos": 7,
+    "e_pos": 3,
+    "k_pos": 4,
+    "rel_neg": 6,
+    "w_dominant": 3,
+    "within": {
+      "countries": 8,
+      "top_lower": 4,
+      "exceptions": [
+        "베를린",
+        "마드리드",
+        "런던",
+        "뉴욕"
+      ],
+      "median_gap": -0.20602852257096382,
+      "w_higher": 5
+    },
+    "slope": -0.09017503321593186,
+    "slope_ci": [
+      -0.4090795917588584,
+      0.5025524031912783
+    ],
+    "share_od_rho": 0.1272727272727273,
+    "share_od_ci": [
+      -0.48181818181818187,
+      0.7272727272727273
+    ]
+  },
+  "rest": {
+    "n": 239,
+    "countries": 20,
+    "younger_end": 161,
+    "judge_1": [
+      74,
+      130,
+      35
+    ],
+    "judge_05": [
+      99,
+      84,
+      56
+    ],
+    "judge_2": [
+      42,
+      188,
+      9
+    ],
+    "median_od": -0.17836775952755435,
+    "median_o1": -1.6323660673230993,
+    "tdr_lower_end": 158,
+    "tdr_judge_1": [
+      108,
+      63,
+      68
+    ],
+    "w_med": 1.6804138112818148,
+    "e_med": 1.9120566960820138,
+    "k_med": 1.2544036732524189,
+    "w_pos": 138,
+    "e_pos": 143,
+    "k_pos": 139,
+    "rel_neg": 108,
+    "w_dominant": 54
+  },
+  "rest_comparable": {
+    "n": 88,
+    "countries": 8,
+    "younger_end": 71,
+    "judge_1": [
+      46,
+      32,
+      10
+    ],
+    "judge_05": [
+      52,
+      22,
+      14
+    ],
+    "judge_2": [
+      27,
+      57,
+      4
+    ],
+    "median_od": -1.1082158157587818,
+    "median_o1": -4.443657293918525,
+    "tdr_lower_end": 74,
+    "tdr_judge_1": [
+      52,
+      22,
+      14
+    ],
+    "w_med": 2.5564845338519655,
+    "e_med": 1.8108801653495148,
+    "k_med": 0.525604448370231,
+    "w_pos": 55,
+    "e_pos": 52,
+    "k_pos": 46,
+    "rel_neg": 45,
+    "w_dominant": 23
+  },
+  "fua_compare": {
+    "n": 13,
+    "same_judge": 9,
+    "rows": [
+      {
+        "country": "폴란드",
+        "sigun": "바르샤바",
+        "sigun_od": -6.8575870541647,
+        "sigun_judge": "젊어짐",
+        "fua": "바르샤바",
+        "fua_od": -5.05,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "일본",
+        "sigun": "도쿄",
+        "sigun_od": -6.569374436536307,
+        "sigun_judge": "젊어짐",
+        "fua": "도쿄·요코하마",
+        "fua_od": -2.42,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "캐나다",
+        "sigun": "토론토",
+        "sigun_od": -3.9893792424241745,
+        "sigun_judge": "젊어짐",
+        "fua": "토론토",
+        "fua_od": -0.81,
+        "fua_judge": "유지"
+      },
+      {
+        "country": "독일",
+        "sigun": "베를린",
+        "sigun_od": -3.171478985805699,
+        "sigun_judge": "젊어짐",
+        "fua": "베를린",
+        "fua_od": -2.12,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "스페인",
+        "sigun": "마드리드",
+        "sigun_od": -3.0633514940714868,
+        "sigun_judge": "젊어짐",
+        "fua": "마드리드",
+        "fua_od": 0.19,
+        "fua_judge": "유지"
+      },
+      {
+        "country": "프랑스",
+        "sigun": "파리",
+        "sigun_od": -2.256728031201412,
+        "sigun_judge": "젊어짐",
+        "fua": "파리",
+        "fua_od": -3.38,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "호주",
+        "sigun": "시드니",
+        "sigun_od": -1.449275100704682,
+        "sigun_judge": "젊어짐",
+        "fua": "시드니",
+        "fua_od": -1.74,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "영국",
+        "sigun": "런던",
+        "sigun_od": -1.0387277814126321,
+        "sigun_judge": "젊어짐",
+        "fua": "런던",
+        "fua_od": -2.17,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "한국",
+        "sigun": "서울",
+        "sigun_od": -0.8577031216251711,
+        "sigun_judge": "유지",
+        "fua": "서울·인천",
+        "fua_od": -1.09,
+        "fua_judge": "젊어짐"
+      },
+      {
+        "country": "튀르키예",
+        "sigun": "이스탄불",
+        "sigun_od": -0.8535782274075423,
+        "sigun_judge": "유지",
+        "fua": "이스탄불",
+        "fua_od": -0.94,
+        "fua_judge": "유지"
+      },
+      {
+        "country": "아르헨티나",
+        "sigun": "부에노스아이레스",
+        "sigun_od": -0.33968445089468347,
+        "sigun_judge": "유지",
+        "fua": "부에노스아이레스",
+        "fua_od": -0.43,
+        "fua_judge": "유지"
+      },
+      {
+        "country": "남아공",
+        "sigun": "요하네스버그",
+        "sigun_od": 0.9720148829372528,
+        "sigun_judge": "유지",
+        "fua": "요하네스버그",
+        "fua_od": 0.31,
+        "fua_judge": "유지"
+      },
+      {
+        "country": "미국",
+        "sigun": "뉴욕",
+        "sigun_od": 1.044705666520862,
+        "sigun_judge": "늙어짐",
+        "fua": "뉴욕",
+        "fua_od": -0.54,
+        "fua_judge": "유지"
+      }
+    ]
+  },
+  "meta": {
+    "unit": "시·군 방식(가장 작은 기초 단위, 공식 대도시는 하나)",
+    "big": 1000000,
+    "seed": 20261212,
+    "reps": 10000,
+    "rule": "code/cities.py의 최대 도시(시 경계 인구 기준), 기간은 country_metrics_sigun.csv의 y0→y1"
+  }
+}

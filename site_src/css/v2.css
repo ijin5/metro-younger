@@ -1,0 +1,42 @@
+/* index_v2.html 전용: 해석 쪽, 세 유형 도식, 직접 적는 논의 칸, 주거비 출처 표 */
+.interp { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.2rem 2rem; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 1.8rem 2rem; margin: 0 0 2rem; }
+.band.alt .interp { background: var(--bg); }
+.interp .iq { font-size: 1.25rem; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.interp .iq span { display: block; font-size: 0.85rem; color: var(--accent); margin-bottom: 0.3rem; }
+.interp .lab { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0 0 0.3rem; }
+.interp .seen-box { background: var(--bg2); border-radius: 12px; padding: 0.9rem 1.1rem; margin-bottom: 1.2rem; }
+.interp .seen-box p:last-child { margin: 0; }
+.interp ol { margin: 0; padding-left: 1.3rem; }
+.interp ol li { margin-bottom: 0.9rem; }
+.interp ol li:last-child { margin-bottom: 0; }
+.analogy { border-left: 4px solid var(--accent); background: #F3F7FE; padding: 0.8rem 1.1rem; border-radius: 0 10px 10px 0; margin: 0.6rem 0 0.4rem; }
+@media (max-width: 900px) { .interp { grid-template-columns: 1fr; } }
+
+/* 세 유형 도식 */
+.typefig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.tp { background: #fff; border: 1.5px solid var(--line); border-top: 8px solid var(--line); border-radius: 16px; padding: 1.2rem 1.3rem 1.3rem; }
+.tp.t-tk { border-top-color: var(--tk); } .tp.t-se { border-top-color: var(--se); } .tp.t-ld { border-top-color: var(--ld); }
+.band.alt .tp { background: var(--bg); }
+.tp .k { font-size: 0.85rem; font-weight: 800; margin: 0 0 0.2rem; }
+.tp h3 { font-size: 1.25rem; margin: 0 0 0.4rem; }
+.tp svg { width: 100%; height: auto; display: block; margin: 0.2rem 0 0.6rem; }
+.tp ul { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; line-height: 1.7; }
+.tp ul li { margin-bottom: 0.2rem; }
+.fig-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; font-size: 0.88rem; color: var(--body); margin: 0 0 1rem; align-items: center; }
+.fig-key i { display: inline-block; vertical-align: middle; margin-right: 0.4rem; }
+.fig-key .ar { width: 2rem; height: 0; border-top: 4px solid; }
+.fig-key .grad { width: 6rem; height: 0.7rem; border-radius: 3px; }
+@media (max-width: 1000px) { .typefig { grid-template-columns: 1fr; } }
+
+/* 발표자가 직접 적는 칸 */
+.blank { min-height: 16rem; border: 2px dashed #B9C6DA; border-radius: 16px; padding: 1.4rem 1.7rem; margin: 0 0 1.6rem; background: #fff; }
+.blank h3 { margin-bottom: 0.6rem; }
+.blank-hint { color: #B4BCC8; font-size: 0.9rem; margin: 0; }
+
+/* 주거비 출처 */
+details.src { margin: 1rem 0 0; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.7rem 1rem; background: #fff; }
+details.src summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 0.92rem; }
+details.src table { margin-top: 0.8rem; font-size: 0.84rem; }
+details.src td { padding: 0.45rem 0.6rem; }
+.srcnote { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-top: 0.7rem; }
+.srcnote b { color: var(--body); }

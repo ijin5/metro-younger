@@ -1,0 +1,165 @@
+/* 스크롤 발표 페이지: 지표 설명, 계산 예, 그림, 지도, 스크롤 따라 바뀌는 지도 */
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 0 0 2rem; }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 1.4rem 1.5rem; }
+.band.alt .card { background: var(--bg); }
+.card p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .cards3 { grid-template-columns: 1fr; } }
+
+/* 두 질문과 살펴본 방식 */
+.plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-bottom: 2rem; }
+.plan .card h3 { font-size: 1.3rem; }
+.plan dl { margin: 0; display: grid; grid-template-columns: 5.2rem 1fr; gap: 0.5rem 1rem; }
+.plan dt { font-weight: 700; color: var(--muted); font-size: 0.9rem; padding-top: 0.15rem; }
+.plan dd { margin: 0; }
+.common { border-left: 4px solid var(--accent); padding: 0.2rem 0 0.2rem 1.2rem; }
+@media (max-width: 900px) { .plan { grid-template-columns: 1fr; } }
+
+/* 지표 설명 묶음: 왜 → 무엇을 → 계산 → 근거 → 읽는 법 */
+.ind { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 1.8rem 2rem; margin: 0 0 2rem; }
+.band.alt .ind { background: var(--bg); }
+.ind .why { font-size: 1.15rem; color: var(--body); margin: 0 0 0.2rem; }
+.ind .use { font-size: 1.6rem; color: var(--ink); margin: 0 0 1.3rem; line-height: 1.45; }
+.ind .use b { color: var(--accent); }
+.kv { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.9rem 1.4rem; border-top: 1.5px solid var(--line); padding-top: 1.2rem; }
+.kv .k { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-weight: 700; color: var(--muted); font-size: 0.92rem; padding-top: 0.15rem; }
+.kv .v { color: var(--body); }
+.formula { display: inline-block; background: var(--bg2); border-radius: 8px; padding: 0.15rem 0.6rem; color: var(--ink); font-weight: 700; margin: 0.1rem 0; }
+.also { margin: 0; padding-left: 1.2rem; }
+.also li { margin-bottom: 0.7rem; }
+@media (max-width: 720px) { .kv { grid-template-columns: 1fr; gap: 0.2rem; } .kv .v { margin-bottom: 0.8rem; } }
+
+/* 계산 예 */
+.example { border: 2px dashed #B9C6DA; border-radius: 16px; padding: 1.4rem 1.7rem; margin: 0 0 2.4rem; }
+.example .ex-t { font-weight: 700; color: var(--muted); font-size: 0.92rem; margin-bottom: 0.8rem; }
+.example table { max-width: 34rem; margin-bottom: 1rem; }
+.chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.8rem; align-items: stretch; margin-bottom: 1rem; }
+.chain > div:not(.ar) { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
+.chain .ar { align-self: center; color: #9AA5B8; font-size: 1.6rem; }
+.chain .big { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-size: 2rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-top: 0.4rem; }
+@media (max-width: 900px) { .chain { grid-template-columns: 1fr; } .chain .ar { transform: rotate(90deg); justify-self: center; } }
+
+/* 무엇이 보였나 */
+.seen { font-size: 1.75rem; margin: 3.2rem 0 1.2rem; }
+.seen::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; background: var(--accent); border-radius: 50%; margin: 0 0.7rem 0.2rem 0; vertical-align: middle; }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem 2.6rem; margin: 0 0 1.6rem; }
+.stat b { display: block; font-size: 2.6rem; line-height: 1.15; color: var(--ink); font-weight: 700; }
+.stat span { font-size: 0.92rem; color: var(--muted); }
+.answer { background: var(--ink); color: #E6ECF6; border-radius: 18px; padding: 1.8rem 2.1rem; margin: 3rem 0 0; }
+.answer .kicker { color: #8FB3F5; margin-bottom: 0.5rem; }
+.answer p { font-size: 1.2rem; line-height: 1.75; margin: 0; }
+.answer b { color: #fff; }
+
+/* 그림 */
+figure { margin: 0 0 2.6rem; }
+figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.7rem; line-height: 1.6; }
+figure img { width: 100%; height: auto; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; }
+.chart { width: 100%; height: 30rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; }
+.band.alt .chart { background: #fff; }
+
+/* 지도와 옆 설명 */
+.ix-row { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.6rem; align-items: start; }
+.ix-map { position: relative; height: 36rem; border-radius: 16px; border: 1.5px solid var(--line); overflow: hidden; background: #DCE6F0; }
+.ix-side { display: flex; flex-direction: column; gap: 1rem; }
+@media (max-width: 1000px) { .ix-row { grid-template-columns: 1fr; } }
+.seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.seg button { font: 700 0.86rem/1 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: var(--body); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 0.55rem 0.9rem; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.seg button.tkc[aria-pressed="true"] { background: var(--tk); border-color: var(--tk); }
+.seg button.sec[aria-pressed="true"] { background: var(--se); border-color: var(--se); }
+.seg button.ldc[aria-pressed="true"] { background: var(--ld); border-color: var(--ld); }
+.seg-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 0 0 -0.4rem; }
+.ix-legend { font-size: 0.86rem; color: var(--body); }
+.ix-legend .bar { height: 12px; border-radius: 4px; margin: 0.4rem 0 0.2rem; }
+.ix-legend .ticks, .ix-legend .ends { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+.ix-legend .ticks { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+.ix-legend .ends { color: var(--body); }
+.ix-legend .sw { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; line-height: 1.9; }
+.ix-legend .sw i { width: 0.85rem; height: 0.85rem; border-radius: 50%; display: inline-block; flex: none; }
+.ix-legend .sw b { margin-left: auto; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+.ix-info { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; font-size: 0.88rem; line-height: 1.65; min-height: 8rem; }
+.band:not(.alt) .ix-info { background: #fff; }
+.ix-info h4 { font-size: 1rem; }
+.ix-info .m { color: var(--muted); font-size: 0.82rem; }
+.ix-tbl { font-size: 0.86rem; }
+.ix-tbl th { padding: 0.35rem 0.5rem; font-size: 0.76rem; }
+.ix-tbl td { padding: 0.35rem 0.5rem; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+.ix-tbl td.l { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+.ix-tbl td.cell, .ix-tbl th.c { text-align: right; }
+.ix-note { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+/* 거리 띠 그림 */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2rem; align-items: center; }
+.split svg { width: 100%; height: auto; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+/* 유형 나누기 */
+.rule { counter-reset: r; list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.rule li { counter-increment: r; position: relative; padding-left: 2.2rem; margin-bottom: 0.55rem; }
+.rule li::before { content: counter(r); position: absolute; left: 0; top: 0.15rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--ink); color: #fff;
+  font: 700 0.8rem/1.5rem 'Space Grotesk', sans-serif; text-align: center; }
+.types3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0.6rem 0 0.4rem; }
+.types3 > div { border-radius: 12px; padding: 0.8rem 1rem; background: #fff; border: 1.5px solid var(--line); border-top-width: 6px; }
+.types3 .t1 { border-top-color: var(--tk); } .types3 .t2 { border-top-color: var(--se); } .types3 .t3 { border-top-color: var(--ld); }
+.types3 b { display: block; font-size: 1.05rem; }
+
+/* 스크롤 따라 바뀌는 세 도시 지도 */
+.scrolly { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2.4rem; }
+.scrolly .steps { padding: 18vh 0 30vh; }
+.step { min-height: 62vh; display: flex; align-items: center; }
+.step > div { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 1.5rem 1.7rem; opacity: 0.35; transition: opacity 0.3s, border-color 0.3s; }
+.band.alt .step > div { background: var(--bg); }
+.step.on > div { opacity: 1; border-color: var(--ink); }
+.step .who { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem; }
+.step h3 { font-size: 1.35rem; }
+.step p { margin-bottom: 0.6rem; }
+.step p:last-child { margin-bottom: 0; }
+.scrolly .sticky { position: sticky; top: 78px; height: calc(100vh - 100px); display: flex; flex-direction: column; gap: 0.7rem; padding: 0.6rem 0 1rem; }
+.scrolly .sticky .ix-map { flex: 1; height: auto; min-height: 0; }
+.story-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+.story-cap .t { font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+.story-cap .ix-legend { flex: 1; min-width: 16rem; }
+@media (max-width: 1000px) {
+  .scrolly { grid-template-columns: 1fr; }
+  .scrolly .sticky { order: -1; height: 60vh; top: 64px; z-index: 5; background: inherit; }
+  .step { min-height: 70vh; }
+}
+
+/* 띠 막대 */
+.bars { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0 0.8rem; }
+.bars .t { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.bars .r { display: grid; grid-template-columns: 7.2rem 1fr; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--body); }
+.bars .tr { position: relative; height: 1.5rem; }
+.bars .tr::before { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1.5px solid #9AA5B8; }
+.bars .b { position: absolute; top: 0.25rem; height: 1rem; border-radius: 3px; }
+.bars .v { position: absolute; top: 0; font: 700 0.85rem/1.5rem 'Space Grotesk', 'Noto Sans KR', sans-serif; color: var(--ink); white-space: nowrap; }
+.bars .r.all { border-top: 1px dashed var(--line); padding-top: 0.25rem; }
+
+/* 비교 표 */
+table.cmp td, table.cmp th { padding: 0.85rem 1rem; vertical-align: middle; }
+table.cmp th { font-size: 1rem; color: var(--ink); }
+table.cmp td:first-child { font-weight: 700; color: var(--ink); width: 15rem; }
+
+/* 참고문헌 */
+.refs { columns: 2; column-gap: 3rem; font-size: 0.86rem; line-height: 1.6; padding-left: 1.1rem; }
+.refs li { break-inside: avoid; margin-bottom: 0.5rem; }
+@media (max-width: 900px) { .refs { columns: 1; } }
+
+/* Leaflet 위 글자 */
+.leaflet-container { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
+.leaflet-tooltip.tt { font-size: 14px; padding: 5px 9px; border-radius: 8px; color: var(--ink); }
+.leaflet-tooltip.ringlab { background: rgba(255, 255, 255, 0.92); border: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); font: 700 15px/1.25 'Space Grotesk', 'Noto Sans KR', sans-serif; color: var(--ink); padding: 3px 7px; }
+.leaflet-tooltip.ringlab::before { display: none; }
+.leaflet-control-attribution { font-size: 11px; }
+.mapbtns { display: flex; flex-wrap: wrap; gap: 5px; }
+.mapbtns button { font: 700 13px/1 'Noto Sans KR', 'Malgun Gothic', sans-serif; background: rgba(255, 255, 255, 0.95); border: 1.5px solid #C5CEDB; color: var(--ink); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+.mapbtns button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.offline-note { position: absolute; left: 10px; bottom: 8px; z-index: 500; font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, 0.88); padding: 3px 8px; border-radius: 6px; display: none; }
+
+/* 질문 1 나라별 핵심 도시: 무리 설명 */
+.clusters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 0.9rem; }
+.clusters > div { border: 2px dashed #1F5FD6; border-radius: 12px; padding: 0.8rem 1rem; font-size: 0.9rem; line-height: 1.8; background: rgba(31, 95, 214, 0.04); }
+.clusters h4 { color: #1F5FD6; font-size: 0.95rem; margin: 0 0 0.2rem; }
+.clusters .m { color: var(--muted); font-size: 0.82rem; }
+.chip { display: inline-block; font-size: 0.74rem; font-weight: 700; color: #fff; border-radius: 999px; padding: 0 0.5rem; margin-left: 0.2rem; line-height: 1.55; }
+.chip.tk { background: var(--tk); } .chip.se { background: var(--se); } .chip.ld { background: var(--ld); } .chip.mid { background: #8A94A6; }
+@media (max-width: 900px) { .clusters { grid-template-columns: 1fr; } }

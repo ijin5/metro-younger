@@ -1,0 +1,11 @@
+{
+  "name": "metro-younger-10min",
+  "main": "src/worker_talk10.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist_talk10",
+    "binding": "ASSETS"
+  },
+  // 배경 지도 타일은 기존 Worker(metro-younger-talk)가 대신 받는다. 이 Worker에는 비밀값이 없다.
+  "services": [{ "binding": "TILES", "service": "metro-younger-talk" }]
+}

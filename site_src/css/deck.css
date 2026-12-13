@@ -1,0 +1,54 @@
+/* 스크롤 발표 페이지: 바탕 글꼴, 구획, 제목 */
+:root {
+  --ink: #15213B; --body: #3E4A5E; --muted: #6B7486; --bg: #F7F8FA; --bg2: #EDF1F7; --line: #D5DCE6; --card: #FFFFFF;
+  --accent: #1F5FD6; --tk: #2F6FE0; --se: #C2410C; --ld: #2B8A3E; --young: #2166ac; --old: #b2182b;
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(16px, calc(0.95vw + 2px), 21px); scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--body); font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  font-size: 1.05rem; line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-x: clip; }
+.num, .stat b, .kv .k, table td.n { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 2rem; }
+.wide { max-width: 86rem; margin: 0 auto; padding: 0 2rem; }
+.band { padding: 7rem 0 6rem; }
+.band.alt { background: #FFFFFF; }
+h1 { font-size: 4.2rem; line-height: 1.1; color: var(--ink); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 1.6rem; }
+h2 { font-size: 2.45rem; line-height: 1.3; color: var(--ink); font-weight: 800; letter-spacing: -0.015em; margin: 0 0 1.4rem; text-wrap: balance; }
+h3 { font-size: 1.45rem; line-height: 1.45; color: var(--ink); font-weight: 700; margin: 0 0 0.7rem; }
+h4 { font-size: 1.1rem; color: var(--ink); margin: 0 0 0.3rem; }
+p { margin: 0 0 1.1rem; }
+b, strong { color: var(--ink); }
+.kicker { font-size: 0.92rem; font-weight: 700; color: var(--accent); margin: 0 0 0.9rem; }
+.lede { font-size: 1.3rem; line-height: 1.75; color: var(--ink); margin-bottom: 2.4rem; }
+.small, small { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+.tk { color: var(--tk); } .se { color: var(--se); } .ld { color: var(--ld); } .acc { color: var(--accent); }
+a { color: var(--accent); }
+table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+th { text-align: left; font-size: 0.85rem; color: var(--muted); font-weight: 700; padding: 0.55rem 0.8rem; border-bottom: 2px solid var(--ink); }
+td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.mt { margin-top: 3rem; }
+
+/* 위쪽 막대 */
+.topbar { position: fixed; top: 0; left: 0; right: 0; height: 58px; display: flex; align-items: center; gap: 1.2rem; padding: 0 1.6rem;
+  background: rgba(247, 248, 250, 0.93); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 1100; font-size: 0.82rem; }
+.topbar .brand { font-weight: 800; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.topbar nav { display: flex; gap: 0.2rem; margin-left: auto; flex-wrap: nowrap; overflow-x: auto; }
+.topbar nav a { color: var(--muted); text-decoration: none; padding: 0.3rem 0.75rem; border-radius: 999px; font-weight: 700; white-space: nowrap; }
+.topbar nav a.on { background: var(--ink); color: #fff; }
+.topbar .full { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 0.3rem 0.7rem; font: inherit; font-weight: 700; cursor: pointer; }
+#progress { position: absolute; left: 0; bottom: -1px; height: 3px; background: var(--accent); width: 0; }
+@media (max-width: 900px) { .topbar .brand { display: none; } h1 { font-size: 2.8rem; } h2 { font-size: 1.8rem; } }
+
+/* 첫 화면 */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 0 4rem; background: var(--ink); color: #DCE4F2; }
+.hero h1 { color: #fff; }
+.hero .kicker { color: #8FB3F5; }
+.hero .lede { color: #DCE4F2; max-width: 50rem; }
+.qpair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.2rem 0 2.6rem; }
+.qpair a { display: block; text-decoration: none; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 14px;
+  padding: 1.2rem 1.4rem; color: #fff; font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.qpair a span { display: block; font-size: 0.82rem; color: #8FB3F5; margin-bottom: 0.3rem; }
+.qpair a:hover { background: rgba(255, 255, 255, 0.13); }
+.hint { font-size: 0.9rem; color: #9FB0CC; }
+@media (max-width: 720px) { .qpair { grid-template-columns: 1fr; } }

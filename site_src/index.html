@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계 대도시는 젊어지는가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top">세계 대도시는 젊어지는가</a>
+  <nav id="toc">
+    <a href="#bg">문제의식</a><a href="#q">질문과 방식</a><a href="#rq1">질문 1</a><a href="#rq2">질문 2</a><a href="#cities">세 도시</a><a href="#end">해석</a><a href="#refs">참고문헌</a>
+  </nav>
+  <button class="full" id="full" title="전체 화면 (F)">전체 화면</button>
+  <div id="progress"></div>
+</header>
+
+<main>
+<!-- 첫 화면 -->
+<section id="top" class="hero stop">
+  <div class="wrap">
+    <p class="kicker">스마트시티융합기술세미나 기말발표 · 2026.12.14 · [발표자 이름]</p>
+    <h1>세계 대도시는<br>젊어지는가</h1>
+    <p class="lede">나라 전체가 늙어 가는 가운데, 나라의 대도시는 상대적으로 젊어지고 있을까. 같은 세계 대도시인데도 나이 변화가 서로 다르다면, 도시 안에서 어떤 나이가 어디로 움직였기 때문일까. 두 질문을 차례로 따라가며 무엇을 보았는지, 왜 그 지표를 골랐는지, 무엇이 보였는지를 정리했다.</p>
+    <div class="qpair">
+      <a href="#rq1"><span>질문 1</span>세계 대도시는 나라보다 젊어지는가</a>
+      <a href="#rq2"><span>질문 2</span>같은 세계 대도시인데 왜 나이 변화가 다른가</a>
+    </div>
+    <p class="hint">아래로 스크롤하며 읽는다 · → / ← 또는 PageDown / PageUp으로 다음·이전 단락 · F 전체 화면</p>
+  </div>
+</section>
+
+<!-- 1. 문제의식 -->
+<section id="bg" class="band alt">
+  <div class="wrap">
+    <p class="kicker">1 · 문제의식과 선행연구</p>
+    <h2 class="stop">도시가 성장하면, 누가 어디에 사는지가 바뀐다</h2>
+    <p class="lede">세 갈래의 선행연구는 도시의 성장이 단지 인구 규모의 문제가 아니라, 어떤 사람이 도시의 어디에 살 수 있는지를 바꾸는 일이라는 점을 함께 보여 준다.</p>
+    <div class="cards3">
+      <div class="card"><h3>도시개발과 주거 기회</h3><p class="small">Harvey (1989) · Swyngedouw 외 (2002)</p><p>도시 간 경쟁 속 성장 전략과 민간개발은 일하는 곳뿐 아니라 사는 기회도 다시 나눈다.</p></div>
+      <div class="card"><h3>도시의 성장과 구조</h3><p class="small">Anas 외 (1998) · Champion (2001)</p><p>도시 성장은 규모만이 아니라 중심지, 일자리, 주거의 배치가 바뀌는 과정이다.</p></div>
+      <div class="card"><h3>Superstar city</h3><p class="small">Gyourko · Mayer · Sinai (2013)</p><p>수요가 몰리는데 주택 공급이 비탄력적이면 집값과 거주자의 구성이 바뀐다.</p></div>
+    </div>
+    <p class="stop">다만 여러 나라의 대도시를 같은 정의로 놓고, 대도시가 청년을 계속 끌어들이는지, 어떤 나이를 내보내는지를 견준 연구는 찾기 어려웠다. 또 도시 전체의 평균만 보면 도시 안에서 일어나는 재편이 가려진다. 이 연구는 이 두 빈자리에서 출발했다.</p>
+  </div>
+</section>
+
+<!-- 2. 질문과 방식 -->
+<section id="q" class="band">
+  <div class="wrap">
+    <p class="kicker">2 · 두 질문과 살펴본 방식</p>
+    <h2 class="stop">질문마다 하나의 비교 방식을 정하고, 그 방식으로 여러 나라 자료를 살폈다</h2>
+    <p class="lede">미리 세운 가설을 검증하기보다, 질문에 답하는 데 필요한 비교 방식을 먼저 정하고 그 방식에 맞는 자료를 넓게 모아 보는 탐색 연구로 진행했다.</p>
+    <div class="plan stop">
+      <div class="card">
+        <p class="kicker">질문 1 · 도시권 전체</p>
+        <h3>세계 대도시는 나라보다 젊어지는가</h3>
+        <dl>
+          <dt>비교 방식</dt><dd>도시권과 나라의 노년부양비 차이가 10년 동안 어떻게 바뀌었는지 견준다</dd>
+          <dt>살펴본 자료</dt><dd>OECD 도시권 110곳(22개국), 나라별 수도와 2티어 도시 60곳(24개국), OECD 값이 없는 16곳은 각국 통계청 평균연령</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <p class="kicker">질문 2 · 도시 안</p>
+        <h3>같은 세계 대도시인데 왜 나이 변화가 다른가</h3>
+        <dl>
+          <dt>비교 방식</dt><dd>도시를 도심에서 같은 거리로 잘라, 같은 세대가 10년 뒤 어느 띠에 얼마나 남았는지 견준다</dd>
+          <dt>살펴본 자료</dt><dd>대도시권 73곳의 기초 단위 연령별 인구, 7개국 51곳의 주거비·일자리·주택 통계, 세 도시(도쿄·서울·런던)의 기초 단위 지도와 영국 이동 자료</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="common stop">두 질문 모두 <b>모든 값을 나라와 견주었다</b>(도시 − 나라, 또는 나라 = 1). 나라 전체가 늙어 가고 있어 절대값으로 보면 거의 모든 도시가 늙어 보이기 때문이다. 기간은 대부분 약 10년(주로 2013→2023, 2012→2022, 2015→2025)이고, 인구는 외국인을 포함한 총인구다.</p>
+  </div>
+</section>
+
+<!-- 3. 질문 1 -->
+<section id="rq1" class="band alt">
+  <div class="wrap">
+    <p class="kicker">3 · 질문 1</p>
+    <h2 class="stop">세계 대도시는 나라보다 젊어지는가</h2>
+    <p class="lede">나라가 늙어 가는 속도와 견주어 나라의 대도시가 상대적으로 젊어지고 있는지, 늙어 가고 있는지를 보았다. 그래서 값 자체보다 도시와 나라의 차이가 10년 동안 어떻게 바뀌었는지에 초점을 두었다.</p>
+
+    <div class="ind stop">
+      <p class="why">나라 안에서 대도시가 상대적으로 젊어지는지 늙어 가는지 이해하기 위해</p>
+      <p class="use"><b>노년부양비 격차</b>를 이용했다.</p>
+      <div class="kv">
+        <div class="k">계산</div>
+        <div class="v"><span class="formula">노년부양비 = 65세 이상 인구 ÷ 15~64세 인구 × 100</span><br><span class="formula">격차 = 도시권 노년부양비 − 나라 노년부양비 (%p)</span><br>10년 변화는 끝 해 격차에서 처음 해 격차를 뺀 값이다.</div>
+        <div class="k">근거</div>
+        <div class="v">노년부양비는 인구 고령화를 나타낼 때 쓰는 기본 지표다(Preston, Himes &amp; Eggers 1989). OECD는 『Regions and Cities at a Glance 2024』에서 도시권의 노년부양비를 나라 값과 견주어 보여 주며, 이 연구도 같은 OECD 도시권 부양비 자료와 같은 비교 방식을 따랐다. 지역과 나라의 고령화 격차가 시간이 지나며 좁혀지는지 보는 방식은 Kashnitsky 외(2017)의 유럽 지역 고령화 연구에서 가져왔다.</div>
+        <div class="k">평균연령이 아닌 이유</div>
+        <div class="v">OECD 도시권 자료는 0~14세, 15~64세, 65세 이상의 세 구간으로만 나와 평균연령을 계산할 수 없다. 세 구간으로 계산되는 부양비를 쓰면 22개국 110곳을 같은 정의로 견줄 수 있다.</div>
+        <div class="k">읽는 법</div>
+        <div class="v">격차가 0보다 작으면 나라보다 젊다. 10년 변화가 −1%p 이하이면 ‘젊어짐’, +1%p 이상이면 ‘늙어짐’, 그 사이는 ‘유지’로 읽었다. 작은 오르내림을 변화로 읽지 않으려고 둔 기준이라, 0.5%p와 2%p로 바꿔서도 다시 세었다.</div>
+      </div>
+    </div>
+
+    <div class="example stop">
+      <p class="ex-t">계산 예 · 서울 도시권 (OECD 정의: 서울 · 인천 · 경기 대부분의 통근권)</p>
+      <table>
+        <tr><th></th><th class="n">2013</th><th class="n">2023</th></tr>
+        <tr><td>서울 도시권 노년부양비</td><td class="n">13.6</td><td class="n">22.9</td></tr>
+        <tr><td>나라 노년부양비</td><td class="n">16.7</td><td class="n">27.1</td></tr>
+        <tr><td><b>격차</b></td><td class="n"><b>−3.1</b></td><td class="n"><b>−4.2</b></td></tr>
+      </table>
+      <p>나라도 서울 도시권도 늙었지만, 격차가 −3.1에서 −4.2로 1.1%p 더 벌어져 ‘젊어짐’으로 읽는다. 서울 도시권이 나라보다 덜 늙었다는 뜻이다.</p>
+    </div>
+
+    <div class="ind stop">
+      <p class="why">같은 질문을 다른 각도에서 확인하기 위해</p>
+      <p class="use">네 가지를 <b>함께 보았다</b>.</p>
+      <ul class="also">
+        <li><b>유소년부양비 격차</b>(0~14세 ÷ 15~64세 × 100, 도시권 − 나라): 노인 쪽만이 아니라 아이 쪽에서도 도시가 나라와 다르게 변하는지 보기 위해</li>
+        <li><b>나라별 수도와 2티어 도시</b>(24개국 60곳): 같은 나라 안에서 수도만 특별히 젊어지는지 보기 위해. 한국은 서울·부산·인천을 행정 시(OECD TL3) 단위로 보았다</li>
+        <li><b>평균연령 차</b>(도시 − 나라, 각국 통계청): OECD 값이 없는 16곳을 채우기 위해. 판정 기준은 ±0.3세</li>
+        <li><b>출발점과 변화의 관계</b>: 처음에 젊었던 도시권이 더 젊어지는지 보기 위해, 10년 변화를 처음 해 격차에 회귀한 기울기를 구했다. 지역 격차의 수렴을 보는 β-수렴 방식이다(Barro &amp; Sala-i-Martin 1992; Kashnitsky 외 2017)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wide">
+    <h3 class="seen stop">무엇이 보였나</h3>
+    <div class="stats">
+      <div class="stat"><b>89 / 110</b><span>2023년에 나라보다 젊은 도시권</span></div>
+      <div class="stat"><b>46 · 46 · 18</b><span>10년 동안 젊어짐 · 유지 · 늙어짐 (±1%p)</span></div>
+      <div class="stat"><b>59 · 27 · 24</b><span>기준을 ±0.5%p로 했을 때</span></div>
+      <div class="stat"><b>26 · 77 · 7</b><span>기준을 ±2%p로 했을 때</span></div>
+    </div>
+    <p>대부분의 도시권은 나라보다 젊었지만, 10년 사이 나라와의 차이가 더 벌어진 곳은 110곳 중 46곳이었다. 46곳은 차이가 그대로였고, 18곳은 오히려 나라 쪽으로 늙어 갔다. 지도에서 색을 ‘10년 변화’로 바꾸면 같은 나라 안에서도 판정이 섞여 있는 것이 보인다. 도시권이 두 곳 이상인 16개국 가운데 10개국이 그랬다.</p>
+    <figure class="stop">
+      <div class="ix-row">
+        <div class="ix-map" id="r1map"></div>
+        <div class="ix-side">
+          <p class="seg-label">점의 색</p>
+          <div class="seg" id="r1metric"></div>
+          <div class="ix-legend" id="r1legend"></div>
+          <div class="ix-info" id="r1info"><h4>점에 마우스를 올려 보세요</h4>그 도시권의 노년부양비(도시·나라), 격차, 10년 변화와 판정이 나온다. 왼쪽 위 단추로 지역을 확대한다.</div>
+        </div>
+      </div>
+      <figcaption>OECD 도시권(FUA) 110곳과 OECD 값이 없는 보조 16곳(속 빈 회색 원). 대부분 2013→2023. 튀르키예·아르헨티나·남아공·그리스는 OECD 지역(TL2·TL3) 값. 자료: OECD Regions and Cities</figcaption>
+    </figure>
+
+    <p class="stop">처음에 나라보다 젊었던 도시권이 더 젊어졌는지도 보았다. 처음 해 격차와 10년 변화 사이의 기울기는 −0.015로 0에 가까웠다(95% 구간 −0.13 ~ +0.10). 처음에 얼마나 젊었는지와 그 뒤의 변화 사이에 뚜렷한 관계는 보이지 않았다.</p>
+    <figure>
+      <div class="chart" id="r1scatter"></div>
+      <figcaption>가로: 처음 해 노년부양비 격차, 세로: 10년 변화. 점 하나가 도시권 하나(110곳). 가운데 띠는 ±1%p(유지), 선은 최소제곱 회귀선. 구간은 도시권을 다시 뽑는 부트스트랩.</figcaption>
+    </figure>
+
+    <p class="stop">나라마다 수도와 2티어 도시를 놓고 보면, 수도가 그 나라에서 가장 많이 젊어진 경우는 도쿄 하나였다. 핵심 도시들의 판정이 모두 같은 나라는 23개국 중 12개국이었다. 한국은 행정 시로 보면 서울은 그대로(−0.1%p, 유지), 인천은 젊어지고(−1.1%p), 부산은 빠르게 늙었다(+4.6%p).</p>
+    <figure>
+      <div class="chart" id="r1core" style="height:34rem"></div>
+      <div class="clusters" id="r1clusters"></div>
+      <figcaption>가로축은 수도의 10년 변화 순서라 값이 비슷한 수도끼리 이웃한다. 찬 점은 수도, 빈 점은 2티어 · 제1도시. 색은 판정(파랑 젊어짐 · 회색 유지 · 빨강 늙어짐), 회색 띠는 ±1%p. 점에 마우스를 올리면 도시 이름과 질문 2의 모습이 나온다. 네모는 질문 2에서 깊게 볼 세 도시가 속한 두 무리를 수도 값으로 묶은 것이다(A: −2.5 ~ −2.1%p, B: −0.5 ~ +0.5%p). 한국은 행정 시(OECD TL3), 브라질은 2008→2018 주 단위.</figcaption>
+    </figure>
+    <p class="stop">질문 1의 잣대로는 도쿄와 런던이 같은 무리(A)에 들어간다. 그런데 같은 무리 안에서도 질문 2에서 본 모습은 도쿄형(도쿄 · 빈), 서울형(코펜하겐), 런던형(런던)으로 갈린다. 서울은 수도가 나라와 거의 같게 변한 무리(B)에 있고, 같은 무리의 워싱턴도 서울형이었다. 도시권 전체의 변화가 비슷해도 도시 안의 움직임은 다를 수 있다는 뜻이다.</p>
+
+    <div class="answer stop">
+      <p class="kicker">질문 1에 대해 보인 것</p>
+      <p>세계 대도시는 대체로 나라보다 젊었지만(110곳 중 89곳), 10년 사이 모두 더 젊어진 것은 아니었다(젊어짐 46 · 유지 46 · 늙어짐 18). 같은 나라 안에서도 판정이 갈렸고, 출발점과 변화 사이의 관계도 뚜렷하지 않았다. <b>도시권 전체의 평균만으로는 이 차이가 어디서 오는지 보이지 않아, 질문 2에서 도시 안을 들여다보았다.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 질문 2 -->
+<section id="rq2" class="band">
+  <div class="wrap">
+    <p class="kicker">4 · 질문 2</p>
+    <h2 class="stop">같은 세계 대도시인데 왜 나이 변화가 다른가</h2>
+    <p class="lede">도시권 평균 뒤에서 어떤 나이가 어디로 움직였는지를 보았다. 도시를 도심에서 같은 거리로 자르고, 같은 세대가 10년 뒤 어느 띠에 얼마나 남았는지를 견주었다. 그 모습이 도시의 출발점 때문인지 확인한 뒤, 띠마다 주거비·일자리·주택 공급을 함께 살폈다.</p>
+    <p class="stop">질문 1에서 나눈 도시권 유형으로는 이 차이가 갈리지 않았다. 질문 2에서 나눈 세 모습(아래의 도쿄형·서울형·런던형)과 질문 1의 유형이 모두 있는 18곳을 겹쳐 보면, 세 모습 모두 ‘처음부터 젊고 더 젊어진’ 도시권이 가장 많았다(4 · 3 · 4곳).</p>
+
+    <div class="ind stop">
+      <p class="why">도시 안에서 도심과 외곽의 나이 변화를 같은 조건으로 견주기 위해</p>
+      <p class="use">도심에서 같은 반경으로 자른 <b>거리 띠</b>를 이용했다.</p>
+      <div class="split">
+        <div class="kv">
+          <div class="k">계산</div>
+          <div class="v">시청이나 중앙역을 중심으로 15km, 30km, 60km 원을 그려 <span class="formula">0~15km(도심) · 15~30km · 30~60km</span> 세 띠로 나눴다. 기초 단위(구·시군·시정촌 등)의 연령별 인구는 원 안에 든 넓이 비율만큼 띠에 나눴다. 단위 안에서 인구가 고르게 산다고 가정한 것이다.</div>
+          <div class="k">근거</div>
+          <div class="v">도심에서의 거리로 도시 구조를 보는 방식은 인구밀도 경사 연구(Clark 1951)와 도심·교외를 나눠 도시의 성장 단계를 보는 연구(van den Berg 외 1982)에서 써 왔다. 행정 경계 대신 같은 기준으로 도시를 잡는다는 생각은 OECD(2012)의 기능적 도시권 정의와 같은 취지다.</div>
+          <div class="k">왜 행정 경계가 아닌가</div>
+          <div class="v">시 경계는 도시마다 넓이가 다르다. 서울의 교외(경기도)는 서울시 값에서 빠지고, 도쿄의 서쪽 교외는 도쿄도 값에 들어간다. 15km 원은 707㎢로 서울시(605㎢)와 비슷한 크기다.</div>
+          <div class="k">점검</div>
+          <div class="v">띠 경계를 네 가지로 바꿔도 도시들의 순서는 거의 같았다(순위상관 0.97 이상).</div>
+        </div>
+        <svg viewBox="0 0 620 620" role="img" aria-label="도심에서 15, 30, 60km 원으로 자른 세 띠">
+          <circle cx="310" cy="310" r="296" fill="#DCE6F4" stroke="#15213B" stroke-width="2.5"/>
+          <circle cx="310" cy="310" r="148" fill="#EEF3FA" stroke="#15213B" stroke-width="2.5"/>
+          <circle cx="310" cy="310" r="74" fill="#FFFFFF" stroke="#15213B" stroke-width="2.5"/>
+          <circle cx="310" cy="310" r="7" fill="#15213B"/>
+          <text x="310" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#15213B">도심</text>
+          <text x="310" y="350" text-anchor="middle" font-size="22" fill="#3E4A5E">0~15km</text>
+          <text x="310" y="208" text-anchor="middle" font-size="26" font-weight="700" fill="#15213B">15~30km</text>
+          <text x="310" y="72" text-anchor="middle" font-size="26" font-weight="700" fill="#15213B">30~60km</text>
+          <text x="310" y="560" text-anchor="middle" font-size="22" fill="#3E4A5E">중심 = 시청 · 중앙역</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ind stop">
+      <p class="why">띠마다 어느 나이가 들어오고 나갔는지 보기 위해, 같은 출생 세대를 10년 뒤까지 따라가는</p>
+      <p class="use"><b>세대 순유입률</b>을 이용했다.</p>
+      <div class="kv">
+        <div class="k">계산</div>
+        <div class="v"><span class="formula">세대 순유입률 = (끝 해 그 띠의 세대 ÷ 처음 해 같은 세대) ÷ 나라의 같은 비율 − 1</span><br>0보다 크면 나라 기준보다 그 세대가 더 남은 것(순유입), 작으면 덜 남은 것(순유출)이다.</div>
+        <div class="k">근거</div>
+        <div class="v">나라 전체 같은 세대의 비율로 나누면 사망과 해외 이동의 몫이 빠지고 나라 안 이동만 남는다. 인구조사로 국내 이동을 추정하는 생존율법이다(United Nations 1970).</div>
+        <div class="k">세 세대를 고른 이유</div>
+        <div class="v">이동은 20대 초에 가장 많고(Rogers &amp; Castro 1981), 아이를 계획하거나 키우는 가구는 교외로 옮기는 경향이 있다(Kulu &amp; Boyle 2009). 그래서 <b>20대</b> = 10대→20대, <b>30대</b> = 30대→40대, <b>아이</b> = 0~9세→10대 세 세대를 보았다.</div>
+      </div>
+    </div>
+
+    <div class="example stop">
+      <p class="ex-t">계산 예 · 서울 도심(0~15km), 30대 → 40대 세대, 2015 → 2025</p>
+      <div class="chain">
+        <div><p class="small">① 그 띠</p>2015년 30대 <b>156.8만 명</b> → 2025년 40대 <b>129.1만 명</b><div class="big">0.823</div></div>
+        <div class="ar">→</div>
+        <div><p class="small">② 나라 전체의 같은 세대</p>사망과 해외 이동만큼 조금 줄었다<div class="big">0.993</div></div>
+        <div class="ar">→</div>
+        <div><p class="small">③ 0.823 ÷ 0.993 − 1</p>나라 기준보다 약 <b>26.6만 명</b> 덜 남았다<div class="big se">−17%</div></div>
+      </div>
+    </div>
+
+    <div class="ind stop">
+      <p class="why">30대가 도심에 남는지, 바깥 띠로 가는지, 권역 밖으로 나가는지 나눠 보기 위해</p>
+      <p class="use">세 값을 차례로 보아 도시를 <b>세 모습</b>으로 나눴다.</p>
+      <ol class="rule">
+        <li>도심 20대 순유입률이 +10% 이상인 도시만 본다(20대가 도심으로 모이는 도시).</li>
+        <li>그중 도심 30대 순유입률이 −5% 이상이면 30대가 도심에 머무는 모습이다.</li>
+        <li>도심 30대가 −10% 이하이면, 60km 안 전체의 30대를 본다. −5%보다 크면 바깥 띠가 받아 주는 모습, −5% 이하이면 권역 밖으로 나가는 모습이다. 그 사이는 중간으로 둔다.</li>
+      </ol>
+      <div class="types3">
+        <div class="t1"><b class="tk">도쿄형 · 20곳</b>30대가 도심에 머문다</div>
+        <div class="t2"><b class="se">서울형 · 16곳</b>바깥 띠가 받는다</div>
+        <div class="t3"><b class="ld">런던형 · 8곳</b>권역 밖으로 나간다</div>
+      </div>
+      <div class="kv" style="margin-top:1.2rem">
+        <div class="k">근거</div>
+        <div class="v">대도시권을 젊은 층의 거주 특성으로 나눠 견주는 설계는 Moos 외(2019)를 참고했다. 문턱(+10%, −5%, −10%)은 이 연구가 정한 임시값이고, 값은 정수 %로 반올림한 뒤 적용했다.</div>
+        <div class="k">문턱 없이 읽는 두 값</div>
+        <div class="v">문턱을 바꾸면 68~78%만 같은 유형으로 남아, 문턱 없이 읽을 수 있는 두 값을 함께 계산했다. <b>교환 비율</b> = 도심 30대 순유출 ÷ 도심 20대 순유입(20대 100명이 들어올 때 30대가 몇 명 나가나), <b>권역 흡수율</b> = 15~60km가 받은 30대 ÷ 도심이 내보낸 30대. 서울은 98%와 77%였다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wide">
+    <h3 class="seen stop">무엇이 보였나 · 대도시권 73곳</h3>
+    <p>20대는 대부분의 대도시에서 도심으로 들어왔다. 그런데 도심에 20대가 많이 들어오는 도시일수록 도심의 30대가 더 많이 빠져나갔다(상관 −0.49, 같은 권역을 겹치지 않게 고른 67곳). 띠 경계를 네 가지로 바꿔도 −0.44 ~ −0.58이었다. 점에 마우스를 올리면 띠별 30대 값이 나온다.</p>
+    <figure class="stop">
+      <div class="ix-row">
+        <div class="chart" id="r2scatter" style="height:36rem"></div>
+        <div class="ix-side">
+          <p class="small">도심 20대 × 도심 30대 순유입률<br>상관 <b id="r2r"></b>, 67곳(인천·요코하마·교토·고베·워싱턴·볼티모어 제외)</p>
+          <div class="ix-legend" id="r2types"></div>
+          <p class="ix-note">점선은 유형을 나눈 문턱이다. 서울형과 런던형을 가르는 60km 안 전체 30대 값은 그림 밖의 세 번째 값이라 점에 올리면 보인다. 범례를 눌러 유형을 끄고 켤 수 있다.</p>
+        </div>
+      </div>
+      <figcaption>대도시권 73곳, 도시마다 약 10년. 값은 유형 판정에 쓴 정수 %. 자료: 각국 통계청 기초 단위 연령별 인구(팀 비교 사이트에서 계산)</figcaption>
+    </figure>
+    <p class="stop">나이를 5세씩, 기간을 5년씩 나눠 보면 서울형과 런던형 도시는 30대 초에 도심에서 순유출로 돌아서고 30대 후에 가장 크게 빠졌다(뒤 5년 평균 서울형 −12%, 런던형 −16%). 앞뒤 5년 값이 모두 있는 59곳 중 44곳은 두 구간에서 같은 유형이었고, 런던·뉴욕·시드니·멜버른은 뒤 5년에 서울형에서 런던형으로 바뀌었다(뒤 5년은 대부분 코로나 시기를 포함).</p>
+  </div>
+
+  <div class="wrap mt">
+    <div class="ind stop">
+      <p class="why">도심이 처음부터 젊어서 더 젊어질 여지가 적었던 것인지 확인하기 위해</p>
+      <p class="use">처음 해의 <b>도심 나이(g)</b>를 함께 놓고 다시 보았다.</p>
+      <div class="kv">
+        <div class="k">계산</div>
+        <div class="v"><span class="formula">g = 도심(0~15km) 평균연령 − 나라 평균연령</span>, Δg는 g의 10년 변화다. 예를 들어 도쿄 도심은 −1.47세에서 −2.94세로, Δg는 −1.47세다.</div>
+        <div class="k">근거</div>
+        <div class="v">출발 수준을 함께 넣고 변화를 보는 방식은 수렴 분석(Barro &amp; Sala-i-Martin 1992)을 따랐다. 나라마다 다른 조건은 나라 고정효과와 나라 단위로 다시 뽑는 부트스트랩(Cameron, Gelbach &amp; Miller 2008)으로 덜어 냈다.</div>
+      </div>
+    </div>
+    <h3 class="seen stop">무엇이 보였나 · 출발점</h3>
+    <p>런던형과 서울형 도심은 처음부터 나라보다 1.6~1.7세 젊었다. 그런데 출발점을 함께 놓고 보아도 30대가 많이 빠진 도심일수록 덜 젊어지는 관계는 남았다.</p>
+    <table>
+      <tr><th>모습</th><th class="n">처음 도심 g</th><th class="n">10년 변화 Δg</th></tr>
+      <tr><td class="tk"><b>도쿄형</b> 20곳</td><td class="n">−0.35세</td><td class="n">−0.51세</td></tr>
+      <tr><td class="se"><b>서울형</b> 16곳</td><td class="n">−1.59세</td><td class="n">−0.38세</td></tr>
+      <tr><td class="ld"><b>런던형</b> 8곳</td><td class="n">−1.69세</td><td class="n"><b>+0.08세</b></td></tr>
+    </table>
+    <ul class="also" style="margin-top:1.2rem">
+      <li>회귀에 출발점을 넣어도 30대 순유입률의 계수는 −0.35에서 −0.34로 거의 그대로였다(73곳).</li>
+      <li>유형 비교에 출발점을 넣어도 런던형과 도쿄형의 차이는 +0.59세에서 +0.51세로 남았다(44곳).</li>
+      <li>출발점이 비슷한 도심(처음 g가 −2세보다 젊은 곳)끼리 보아도 런던형만 늙었다(+0.23세).</li>
+      <li>다만 처음에 더 젊었던 도심일수록 30대가 더 많이 빠져나간 경향은 있었다(상관 0.31).</li>
+    </ul>
+
+    <div class="ind stop mt">
+      <p class="why">30대가 남거나 떠나는 띠는 어떤 조건인지 보기 위해</p>
+      <p class="use">띠마다 <b>주거비 · 일자리 · 집 크기 · 주택 공급</b>을 나라 = 1로 놓고 보았다.</p>
+      <div class="kv">
+        <div class="k">계산</div>
+        <div class="v">주거비 = 집값 ÷ 소득(PIR) 또는 월세 ÷ 소득(RIR), 일자리 = 15~64세 1명당 일자리, 집 크기 = 1인당 면적 또는 방 수, 주택 공급 = 띠의 주택 증가 ÷ 나라의 주택 증가 − 1(%). 모두 그 나라 값으로 나눴다.</div>
+        <div class="k">근거</div>
+        <div class="v">수요가 몰리는데 공급이 비탄력적이면 집값과 거주자 구성이 바뀐다는 superstar city 논의(Gyourko, Mayer &amp; Sinai 2013)와, 계획 규제로 공급이 묶이면 집값이 소득에 더 민감해진다는 연구(Hilber &amp; Vermeulen 2016)를 따라 주거비와 공급을 골랐다. 일자리는 도시 구조 연구에서 중심지를 가르는 기준(Anas 외 1998)이다.</div>
+        <div class="k">조심할 점</div>
+        <div class="v">나라마다 재는 것이 다르다(한국은 ㎡당 집값, 일본은 ㎡당 월세, 영국은 침실 수 등). 그래서 같은 도시 안의 띠끼리, 그리고 같은 나라 안의 도시끼리만 견주었다.</div>
+      </div>
+    </div>
+    <h3 class="seen stop">무엇이 보였나 · 배경 (7개국 51곳)</h3>
+    <table>
+      <tr><th>유형 중앙값 (나라 = 1)</th><th class="n tk">도쿄형</th><th class="n se">서울형</th><th class="n ld">런던형</th></tr>
+      <tr><td>주거비 도심 → 30~60km</td><td class="n">0.89 → 0.82</td><td class="n">1.45 → 1.04</td><td class="n"><b>2.22</b> → 1.27</td></tr>
+      <tr><td>도심 일자리</td><td class="n">1.07</td><td class="n">1.17</td><td class="n"><b>1.39</b></td></tr>
+      <tr><td>30~60km 주택 공급</td><td class="n">+0.9%</td><td class="n"><b>+5.3%</b></td><td class="n">−1.7%</td></tr>
+    </table>
+    <ul class="also" style="margin-top:1.2rem">
+      <li>같은 도시 안의 띠끼리 보면, 30대는 주거비가 낮고(상관 −0.69) 주택이 빨리 느는(+0.54) 띠에 더 남았다. 20대는 반대 방향이었다.</li>
+      <li>같은 나라 안의 도시끼리 보면(48곳), 바깥 띠의 주택 공급(+0.79)과 도심의 일자리 집중(−0.47)이 30대의 행선지와 함께 움직였다. 도심 주거비(−0.31)는 구간이 0을 지나 뚜렷하지 않았다.</li>
+      <li>30대와 아이는 같은 띠에서 함께 줄었다(상관 0.80, 띠 219개).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5. 세 도시 -->
+<section id="cities" class="band alt">
+  <div class="wrap">
+    <p class="kicker">5 · 세 도시를 따라가며</p>
+    <h2 class="stop">도쿄 · 서울 · 런던: 20대는 모두 도심으로, 30대의 행선지는 달랐다</h2>
+    <p class="lede">세 모습을 대표하는 세 도시를 같은 거리 띠 위에 놓고 보았다. 오른쪽 지도는 스크롤을 따라 도시와 세대가 바뀐다. 파랑은 그 세대가 나라 기준보다 더 남은(들어온) 띠, 빨강은 덜 남은(나간) 띠다.</p>
+  </div>
+  <div class="wide">
+    <div class="scrolly">
+      <div class="steps">
+        <div class="step stop" data-city="도쿄" data-coh="10대→20대"><div>
+          <p class="who">세 도시 · 20대 (10대 → 20대)</p>
+          <h3>20대는 세 도시 모두 도심으로 들어왔다</h3>
+          <p>도심의 20대 순유입률은 도쿄 <b>+84%</b>, 서울 <b>+27%</b>, 런던 <b>+65%</b>였다. 지도는 도쿄다. 도심에서 바깥으로 갈수록 20대의 순유입이 줄어든다.</p>
+        </div></div>
+        <div class="step stop" data-city="도쿄" data-coh="30대→40대"><div>
+          <p class="who tk">도쿄 · 도쿄형 · 2013→2023</p>
+          <h3>도쿄의 30대는 도심 가까이에 남았다</h3>
+          <div class="bars" data-city="도쿄" data-coh="30대→40대" data-dom="30" data-title="30대 순유입률"></div>
+          <p>20대 100명이 들어올 때 30대는 8명꼴로 나갔다(20대 55.7만 명 순유입, 30대 4.5만 명 순유출). 15~30km와 30~60km에서는 주거 연면적이 나라보다 4.7%, 4.4% 더 늘었다(2018→2023). 도심 평균연령은 나라보다 1.47세 젊다가 2.94세 젊어져, 세 도시 중 가장 크게 젊어졌다.</p>
+        </div></div>
+        <div class="step stop" data-city="서울" data-coh="30대→40대"><div>
+          <p class="who se">서울 · 서울형 · 2015→2025</p>
+          <h3>서울의 30대는 도심을 떠나 30~60km 수도권으로 갔다</h3>
+          <div class="bars" data-city="서울" data-coh="30대→40대" data-dom="30" data-title="30대 순유입률"></div>
+          <p>20대 27.1만 명이 들어오는 동안 30대 26.6만 명이 나갔고(교환 비율 98%), 그중 77%인 20.3만 명을 15~60km가 받았다. 30~60km의 주택 수는 나라보다 16.9% 더 늘었고, 도심은 6.7% 덜 늘었다(2015→2025).</p>
+        </div></div>
+        <div class="step stop" data-city="서울" data-coh="0~9세→10대"><div>
+          <p class="who se">서울 · 아이 (0~9세 → 10대)</p>
+          <h3>아이도 같은 방향으로 움직였다</h3>
+          <div class="bars" data-city="서울" data-coh="0~9세→10대" data-dom="30" data-title="아이 순유입률"></div>
+          <p>도심에서 줄고 30~60km에서 늘어, 30대가 가족과 함께 옮겨 간 것으로 읽힌다. 도심 평균연령은 나라보다 0.14세 많다가 0.31세 적어지는 데 그쳤다.</p>
+        </div></div>
+        <div class="step stop" data-city="런던" data-coh="30대→40대"><div>
+          <p class="who ld">런던 · 런던형 · 2012→2022</p>
+          <h3>런던의 30대는 권역 밖으로 나갔다</h3>
+          <div class="bars" data-city="런던" data-coh="30대→40대" data-dom="30" data-title="30대 순유입률"></div>
+          <p>20대 39.4만 명이 들어오는 동안 30대 26.0만 명이 나갔고(66%), 15~60km가 받은 것은 27%였다. 영국 통계청 이동 자료로 보면 2019년 런던을 순으로 떠난 30~49세 6.1만 명 중 40%가 60km 밖으로 갔다. 30~60km의 침실 수는 나라와 거의 같게 늘었다(+0.4%, 2012→2022).</p>
+        </div></div>
+        <div class="step stop" data-city="런던" data-coh="0~9세→10대"><div>
+          <p class="who ld">런던 · 아이 (0~9세 → 10대)</p>
+          <h3>아이도 도심에서 빠지고, 60km 안 전체로도 줄었다</h3>
+          <div class="bars" data-city="런던" data-coh="0~9세→10대" data-dom="30" data-title="아이 순유입률"></div>
+          <p>도심 평균연령은 세 도시 중 가장 젊지만(나라보다 4.78세), 10년 사이 4.47세로 오히려 덜 젊어졌다.</p>
+        </div></div>
+      </div>
+      <div class="sticky">
+        <div class="story-cap"><span class="t" id="storyT"></span><div class="ix-legend" id="storyLeg"></div></div>
+        <div class="ix-map" id="storymap"></div>
+        <p class="ix-note">원 중심은 그림용 근사(서울시청 · 도쿄역 · 채링크로스). 값은 기초 단위 인구를 넓이 비율로 띠에 나눠 계산했다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap mt">
+    <div class="ind stop">
+      <p class="why">거리 띠는 넓이 비율로 나눈 값이라, 실제 행정 단위에서도 같은 모습이 보이는지 확인하기 위해</p>
+      <p class="use">팀 비교 사이트의 <b>기초 단위 지도</b>(시군 · 시정촌 · 지방자치단체, 2015→2025)를 함께 보았다.</p>
+      <p class="small" style="margin:0">수도는 하나의 단위(서울, 도쿄도, 그레이터 런던)이고, 표는 단위의 중심점까지 거리로 묶은 인구 가중 평균이다.</p>
+    </div>
+  </div>
+  <div class="wide">
+    <figure class="stop">
+      <div class="ix-row">
+        <div class="ix-map" id="r2unitmap"></div>
+        <div class="ix-side">
+          <div class="seg" id="r2unitcity"></div>
+          <div class="seg" id="r2unitmet"></div>
+          <div class="ix-legend" id="r2unitlegend"></div>
+          <div id="r2unittbl"></div>
+          <div class="ix-info" id="r2unitinfo" style="min-height:0"><h4>지역에 마우스를 올려 보세요</h4>그 지역의 세대 순유입률과 평균연령 차가 나온다.</div>
+        </div>
+      </div>
+      <figcaption>서울시의 30대는 −17%였고, 30~60km 경기 시들이 가장 많이 받았다(하남 · 양주 · 김포 · 화성). 그레이터 런던은 −21%였고, 바깥은 거리와 거의 상관없이 +7~13%였다. 도쿄도와 주변은 ±3% 안이었다. 단위: 한국 시군, 일본 시정촌(도쿄도는 하나), 영국 지방자치단체(그레이터 런던은 하나). 지도는 중심에서 150km(일본 130km) 안.</figcaption>
+    </figure>
+
+    <h3 class="seen stop">세 도시를 나란히 놓으면</h3>
+    <table class="cmp">
+      <tr><th></th><th class="tk">도쿄</th><th class="se">서울</th><th class="ld">런던</th></tr>
+      <tr><td>도심 월세 부담<br><span class="small">월세 ÷ 소득, 나라 = 1</span></td><td>1.28 (2023)</td><td>1.35 (2023)</td><td>1.44 (2022)</td></tr>
+      <tr><td>집이 늘어난 곳<br><span class="small">15~30 · 30~60km, 나라 대비</span></td><td><b>+4.7% · +4.4%</b><br><span class="small">가까운 띠 (연면적)</span></td><td>+1.4% · <b>+16.9%</b><br><span class="small">30~60km (주택 수)</span></td><td>−1.7% · +0.4%<br><span class="small">거의 늘지 않음 (침실 수)</span></td></tr>
+      <tr><td>30대가 간 곳</td><td><b>도심 가까이</b><br><span class="small">교환 비율 8%</span></td><td><b>30~60km 수도권</b><br><span class="small">권역 흡수율 77%</span></td><td><b>권역 밖</b><br><span class="small">권역 흡수율 27%</span></td></tr>
+      <tr><td>도심 평균연령 − 나라</td><td>−1.47 → −2.94세</td><td>+0.14 → −0.31세</td><td>−4.78 → −4.47세</td></tr>
+    </table>
+    <p class="small" style="margin-top:.6rem">주택 증가는 나라마다 재는 것이 달라(일본 연면적, 한국 주택 수, 영국 침실 수) 같은 도시 안의 띠끼리 읽는다.</p>
+
+    <div class="answer stop">
+      <p class="kicker">질문 2에 대해 보인 것</p>
+      <p>20대는 세 도시 모두 도심으로 들어왔지만, 30대가 간 곳은 달랐다. 도쿄는 도심 가까이에 남았고, 서울은 30~60km 수도권으로, 런던은 권역 밖으로 나갔다. 도심의 월세 부담은 세 도시가 비슷했고(나라의 1.3~1.4배), <b>차이는 바깥 어디에 집이 늘었는지와 함께 나타났다.</b> 73곳 전체에서도 도심에 20대가 많이 드는 도시일수록 30대가 더 많이 빠졌고, 이 관계는 도심의 출발점을 함께 놓고 보아도 남았다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 해석과 한계 -->
+<section id="end" class="band">
+  <div class="wrap">
+    <p class="kicker">6 · 해석과 한계</p>
+    <h2 class="stop">대도시의 ‘젊음’은 상태라기보다 흐름의 결과로 보였다</h2>
+    <div class="cards3 stop" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card"><h3>도시 평균이 가리는 것</h3><p>도시권 전체로는 세 도시가 비슷하게 젊어 보였다. 런던의 젊음은 20대가 쌓인 결과였고, 흐름으로 보면 30대와 아이가 빠져나갔다.</p></div>
+      <div class="card"><h3>공급 제약은 바깥 띠에서도</h3><p>superstar city 논의의 비탄력적 공급(Gyourko 외 2013)은 도심만의 문제가 아니라, 바깥 띠에 집이 늘었는지가 30대의 행선지와 함께 움직였다.</p></div>
+      <div class="card"><h3>에스컬레이터 지역과 닮은 모습</h3><p>처음에 더 젊었던 도심일수록 30대가 더 많이 빠졌다. 젊어서 중심에 들어왔다가 나중에 떠나는 ‘에스컬레이터 지역’(Fielding 1992)과 닮았다.</p></div>
+      <div class="card"><h3>앞으로 지켜볼 것</h3><p>런던·뉴욕·시드니·멜버른은 뒤 5년에 서울형에서 런던형으로 바뀌었다. 바깥 공급이 멈추면 서울형도 같은 길을 갈지는 더 긴 기간의 자료로 볼 질문이다.</p></div>
+    </div>
+    <h3 class="stop">한계</h3>
+    <ul class="also">
+      <li><b>분석 수준</b>: 상관과 단순 회귀 수준의 탐색이며 원인을 입증하지 않는다. 유형 44곳, 배경 51곳으로 도시 수가 적고, 미국과 일본 도시가 결과에 많이 기여한다.</li>
+      <li><b>지표와 경계</b>: 부양비는 분모가 15~64세라 20대 유입만으로도 낮아진다. OECD 도시권, 행정 시, 60km 원은 서로 범위가 다르다. 유형 문턱은 임시값이다.</li>
+      <li><b>자료</b>: 주거비와 주택 공급의 정의가 나라마다 다르고, 시점이 1~5년 어긋난다. 뒤 5년은 코로나 시기를 포함한다.</li>
+    </ul>
+    <h3 class="stop mt">다음 연구</h3>
+    <ul class="also">
+      <li>가구 구성, 통근 시간, 주택 건축 시기를 더한다.</li>
+      <li>서울과 도쿄도 런던처럼 구 단위 이동(출발지 · 도착지) 지도를 만든다.</li>
+      <li>기간을 20년으로 늘려 서울형에서 런던형으로 바뀌는 과정을 따라간다.</li>
+      <li>프랑스 · 독일 · 캐나다의 주거비와 미국의 주택 유형 자료를 더해 도시 수를 늘린다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 참고문헌 -->
+<section id="refs" class="band alt">
+  <div class="wrap">
+    <p class="kicker">참고문헌과 자료</p>
+    <h2 class="stop">참고문헌</h2>
+    <ol class="refs">
+      <li>Anas, A., Arnott, R. &amp; Small, K. (1998). Urban spatial structure. <i>Journal of Economic Literature</i>, 36(3).</li>
+      <li>Barro, R. &amp; Sala-i-Martin, X. (1992). Convergence. <i>Journal of Political Economy</i>, 100(2).</li>
+      <li>Cameron, A. C., Gelbach, J. &amp; Miller, D. (2008). Bootstrap-based improvements for inference with clustered errors. <i>Review of Economics and Statistics</i>, 90(3).</li>
+      <li>Champion, A. G. (2001). A changing demographic regime and evolving polycentric urban regions. <i>Urban Studies</i>, 38(4).</li>
+      <li>Clark, C. (1951). Urban population densities. <i>Journal of the Royal Statistical Society A</i>, 114.</li>
+      <li>Fielding, A. (1992). Migration and social mobility: South East England as an escalator region. <i>Regional Studies</i>, 26(1).</li>
+      <li>Gyourko, J., Mayer, C. &amp; Sinai, T. (2013). Superstar cities. <i>AEJ: Economic Policy</i>, 5(4).</li>
+      <li>Harvey, D. (1989). From managerialism to entrepreneurialism. <i>Geografiska Annaler B</i>, 71(1).</li>
+      <li>Hilber, C. &amp; Vermeulen, W. (2016). The impact of supply constraints on house prices in England. <i>Economic Journal</i>, 126.</li>
+      <li>Kashnitsky, I., de Beer, J. &amp; van Wissen, L. (2017). Decomposition of regional convergence in population aging across Europe. <i>Genus</i>, 73.</li>
+      <li>Kulu, H. &amp; Boyle, P. (2009). High fertility in city suburbs. <i>European Journal of Population</i>, 25.</li>
+      <li>Moos, M. 외 (2019). <i>Cities</i>, 93.</li>
+      <li>OECD (2012). <i>Redefining “Urban”: A New Way to Measure Metropolitan Areas</i>.</li>
+      <li>OECD (2024). <i>Regions and Cities at a Glance 2024</i>.</li>
+      <li>OECD Regions, cities and local areas database: Dependency ratio (Cities and FUAs; Regions).</li>
+      <li>Preston, S., Himes, C. &amp; Eggers, M. (1989). Demographic conditions responsible for population aging. <i>Demography</i>, 26(4).</li>
+      <li>Rogers, A. &amp; Castro, L. (1981). <i>Model Migration Schedules</i>. IIASA RR-81-30.</li>
+      <li>Swyngedouw, E., Moulaert, F. &amp; Rodriguez, A. (2002). Neoliberal urbanization in Europe. <i>Antipode</i>, 34(3).</li>
+      <li>United Nations (1970). <i>Methods of Measuring Internal Migration</i> (Manual VI).</li>
+      <li>van den Berg, L. et al. (1982). <i>Urban Europe: A Study of Growth and Decline</i>.</li>
+    </ol>
+    <p class="small mt">자료: OECD Regions and Cities 데이터베이스, 각국 통계청 기초 단위 연령별 인구와 주거·일자리·주택 통계(팀 비교 사이트에서 계산), 영국 통계청(ONS) 지방자치단체 간 이동. 지도 경계: Natural Earth(world-atlas), 팀 비교 사이트. 배경 지도 © OpenStreetMap contributors © CARTO.</p>
+  </div>
+</section>
+</main>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/echarts.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="data/world50m.js"></script>
+<script src="data/rq1_world.js"></script>
+<script src="data/rq1_core.js"></script>
+<script src="data/rq2_types.js"></script>
+<script src="data/rq2_bands.js"></script>
+<script src="data/units_geo.js"></script>
+<script src="js/interactive.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

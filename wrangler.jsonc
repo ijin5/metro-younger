@@ -1,0 +1,10 @@
+{
+  "name": "metro-younger-talk",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+  // 비밀값 CARTO_BASEMAP_KEY 는 `wrangler secret put CARTO_BASEMAP_KEY` 로 넣는다(env/carto/.env 의 CARTO_API_KEY). 파일에 적지 않는다.
+}

@@ -1,0 +1,243 @@
+/* 10분 발표용 판(index_talk10.html) 전용. v3.css 뒤에 불러온다.
+   이 판에는 누를 때마다 나타나는 강조가 없다. 형광펜은 처음부터 칠해 둔다. */
+mark.hl { background-image: linear-gradient(#FFE27A, #FFE27A); background-repeat: no-repeat; background-size: 100% 0.42em; background-position: 0 88%; padding: 0 0.06em; }
+.dark mark.hl { background-image: linear-gradient(#F2C94C, #F2C94C); background-size: 100% 0.12em; background-position: 0 100%; color: #FFE27A; }
+
+/* 제목 아래 한 줄 설명 */
+.sub { font-size: 1.25rem; line-height: 1.6; color: var(--body); margin: -0.5rem 0 1rem; max-width: 92rem; }
+
+/* 지표와 계산 예 */
+.judge3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-top: 0.9rem; }
+.judge3 > div { border-radius: 12px; padding: 0.75rem 1rem; background: var(--bg); border: 1.5px solid var(--line); border-top-width: 6px; font-size: 1.1rem; }
+.judge3 b { display: block; font-size: 1.3rem; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+.judge3 .y { border-top-color: var(--young); } .judge3 .m { border-top-color: #9AA5B8; } .judge3 .o { border-top-color: var(--old); }
+
+/* 질문 2 방법: 띠 그림 · 세대 순유입률 · 세 유형 */
+.m3 { display: grid; grid-template-columns: 23rem minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.2rem; align-items: start; }
+.m3 svg { width: 100%; height: auto; }
+.m3 .rule { font-size: 1.12rem; line-height: 1.55; padding-left: 1.3rem; margin: 0 0 1rem; }
+.m3 .rule li { margin-bottom: 0.45rem; }
+.m3 .read li { grid-template-columns: 5.6rem 1fr; font-size: 1.15rem; }
+.m3 .fbig .f { font-size: 1.2rem; }
+
+/* 답을 모은 어두운 장 */
+.ans3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+.ans3 > div { border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 1.4rem 1.5rem; background: rgba(255, 255, 255, 0.06); }
+.ans3 .tag { color: #8FB3F5; font-size: 1.05rem; margin-bottom: 0.6rem; }
+.ans3 p { font-size: 1.32rem; line-height: 1.62; color: #E6ECF6; margin: 0; }
+.sc.dark .seoul { margin-top: 1.6rem; font-size: 1.3rem; line-height: 1.62; color: #E6ECF6; border-left: 4px solid #F2C94C; padding-left: 1.1rem; max-width: 96rem; }
+
+/* 세 도시 비교표 아래 한 줄 */
+.wide1 { font-size: 1.2rem; line-height: 1.6; color: var(--ink); margin: 1rem 0 0; }
+
+/* 세 도시 지도: 띠 원과 숫자가 나타나는 시간을 줄인다(0.5초 → 0.2초) */
+.natmap .rings, .natmap .rlab { transition: opacity 0.2s; }
+
+/* ===== 2026-12-13 회의 반영 ===== */
+
+/* 답 장: 질문마다 한 줄 답을 크게 */
+.ans3.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.ans3.two p { font-size: 1.5rem; line-height: 1.7; }
+.ans3.two p.verdict { font-size: 2.7rem; line-height: 1.3; font-weight: 800; color: #fff; margin: 0.2rem 0 1rem; }
+.ans3.two > div { padding: 1.8rem 2rem; }
+.sc.dark .ans3.two + .seoul { font-size: 1.5rem; margin-top: 2rem; }
+.ans3.two .tag { font-size: 1.1rem; }
+.sc.dark .seoul b { color: #F2C94C; margin-right: 0.5rem; }
+
+/* 후속연구: 세 가지 갈래 */
+.why3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 0.6rem; }
+.why3 > div { border: 1.5px solid var(--line); border-top: 6px solid var(--accent); border-radius: 14px; padding: 1.3rem 1.4rem; background: var(--bg); }
+.why3 .tag { font-size: 1.45rem; font-weight: 800; color: var(--ink); margin: 0 0 0.7rem; }
+.why3 p { font-size: 1.25rem; line-height: 1.6; margin: 0; }
+.why3 .need { margin-top: 1rem; padding-top: 0.8rem; border-top: 1px dashed var(--line); font-size: 1.1rem; color: var(--body); }
+.why3 .need b { display: block; font-size: 0.95rem; color: var(--muted); margin-bottom: 0.15rem; }
+
+.why3 + .wide1 { margin-top: 1.6rem; }
+
+/* 부록 표 */
+.srctbl.why td:first-child { white-space: nowrap; color: var(--muted); }
+.srctbl.why td:first-child b { color: var(--ink); font-size: 1.1rem; }
+.srctbl.why td { vertical-align: top; line-height: 1.55; }
+.units2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: start; }
+.units2 .tag { margin: 0 0 0.4rem; }
+.srctbl.units { font-size: 0.9rem !important; width: 100%; line-height: 1.35; }
+.srctbl.units td, .srctbl.units th { padding: 0.24rem 0.5rem; }
+#app-units .units2 .small { font-size: 0.92rem; line-height: 1.55; }
+#app-units h2 { font-size: 2.3rem; }
+.srctbl.units td:nth-child(4) { white-space: nowrap; }
+.srctbl.units td span { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+
+/* 4쪽: 처음 해 격차에서 끝 해 격차로 */
+#rq1 .example td, #rq1 .example th { padding-top: 0.42rem; padding-bottom: 0.42rem; }
+svg.gapline { display: block; width: 100%; height: auto; margin-top: 0.35rem; font-family: 'Noto Sans KR', sans-serif; }
+svg.gapline .ax { stroke: #9AA5B8; stroke-width: 1.5; }
+svg.gapline .tick line { stroke: #9AA5B8; stroke-width: 1.5; }
+svg.gapline .tick text, svg.gapline .zl, svg.gapline .key { font-size: 12px; fill: #5B6576; }
+svg.gapline .zero { stroke: #15213B; stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg.gapline .nm { font-size: 15px; font-weight: 700; fill: #15213B; }
+svg.gapline .mv { stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+svg.gapline .mv.y { stroke: #2166ac; } svg.gapline .mv.m { stroke: #9AA5B8; }
+svg.gapline .p0 { fill: #fff; stroke: #15213B; stroke-width: 2; }
+svg.gapline .p1.y { fill: #2166ac; } svg.gapline .p1.m { fill: #7C8798; }
+svg.gapline .lab { font-size: 14px; font-weight: 800; }
+svg.gapline .lab.y { fill: #2166ac; } svg.gapline .lab.m { fill: #5B6576; }
+@keyframes t10draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes t10in { from { opacity: 0; } to { opacity: 1; } }
+/* 4쪽의 선이 그려지는 효과와 판정 칸이 차례로 나타나는 효과는 2026-12-13에 뺐다 */
+
+/* 7쪽 지도: 점이 젊어짐 → 유지 → 늙어짐 순으로 나타난다 */
+#rq1-map.cur path.jd-y { animation: t10in 0.45s ease-out 0.45s both; }
+#rq1-map.cur path.jd-m { animation: t10in 0.45s ease-out 1s both; }
+#rq1-map.cur path.jd-o { animation: t10in 0.45s ease-out 1.55s both; }
+
+/* ===== 2026-12-13 밤: 9쪽 계산식, 세 유형 기준 장, 13쪽 한 도시씩, 15쪽 두 묶음, 16쪽 답 ===== */
+
+/* 9쪽: 띠 그림 · 거리 띠 · 세대 순유입률(계산식은 한 줄) */
+.m3.two { grid-template-columns: 25rem minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 2.6rem; }
+.m3 .fbig .f.one { font-size: 1.5rem; white-space: nowrap; }
+table.calc { width: 100%; border-collapse: collapse; margin-top: 1.2rem; font-size: 1.2rem; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+table.calc th { text-align: left; font-size: 0.95rem; color: var(--muted); font-weight: 700; background: var(--bg); }
+table.calc th, table.calc td { padding: 0.55rem 1rem; border-bottom: 1px solid var(--line); }
+table.calc tr:last-child td { border-bottom: 0; }
+table.calc .n { text-align: right; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; white-space: nowrap; }
+
+/* 10쪽: 세 유형을 나눈 기준. 카드마다 대표 도시의 띠별 30대 순유입률 막대 */
+.tcards { display: flex; flex-direction: column; gap: 0.9rem; min-height: 0; }
+.tcard { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; background: #fff; border: 1.5px solid var(--line); border-left-width: 8px; border-radius: 14px; padding: 0.5rem 1.2rem; }
+.tcard.c-tk { border-left-color: var(--tk); } .tcard.c-se { border-left-color: var(--se); } .tcard.c-ld { border-left-color: var(--ld); }
+.tcard p { margin: 0; }
+.tcard .tn { font-size: 1.05rem; color: var(--body); font-weight: 700; line-height: 1.35; }
+.tcard .tn b { font-size: 1.55rem; margin-right: 0.35rem; }
+.tcard .tn span { display: block; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.tcard .td { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin: 0.15rem 0 0.3rem; line-height: 1.35; }
+.tcard .bt { font-size: 0.86rem; font-weight: 700; color: var(--muted); margin-bottom: 0.15rem; line-height: 1.3; }
+.tbars .br { display: grid; grid-template-columns: 10.6rem minmax(0, 1fr) 3.4rem; align-items: center; gap: 0.6rem; font-size: 0.98rem; line-height: 1.3; color: var(--body); }
+.tbars .tr { position: relative; height: 0.85rem; background: linear-gradient(#9AA5B8, #9AA5B8) center / 1.5px 100% no-repeat; }
+.tbars .tr i { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.tbars .tr i.n { background: #E8590C; } .tbars .tr i.p { background: #2166ac; }
+.tbars .br b { text-align: right; font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; color: var(--ink); }
+.tbars .br.tot { border-top: 1px dashed #B9C2D0; margin-top: 0.2rem; padding-top: 0.2rem; font-weight: 700; color: var(--ink); }
+
+/* 13쪽: 누를 때마다 한 도시만 밝다 */
+#cities-3d .ycity { transition: opacity 0.45s; }
+#cities-3d[data-focus="1"] .ycity:not(.tk), #cities-3d[data-focus="2"] .ycity:not(.se), #cities-3d[data-focus="3"] .ycity:not(.ld) { opacity: 0.28; }
+
+/* 15쪽 · 16쪽: 판정을 나눈 막대 */
+.jbar, .abar { display: flex; gap: 3px; height: 3.3rem; border-radius: 10px; overflow: hidden; margin: 0.45rem 0 0.4rem; }
+.jbar i, .abar i { font-style: normal; display: flex; align-items: center; justify-content: center; min-width: 0; color: #fff; font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.jbar i.y, .abar i.y { background: #2166ac; } .jbar i.m, .abar i.m { background: #8A94A6; } .jbar i.o, .abar i.o { background: #b2182b; }
+.abar i.tk { background: var(--tk); color: #fff; } .abar i.se { background: var(--se); color: #fff; } .abar i.ld { background: var(--ld); color: #fff; }
+.abar i.mid { background: #8A94A6; } .abar i.no { background: rgba(255, 255, 255, 0.13); color: #C9D3E3; font-weight: 600; }
+
+/* 15쪽: 두 묶음의 판정 */
+.jb { display: flex; flex-direction: column; gap: 1.3rem; font-size: 1.25rem; line-height: 1.62; min-height: 0; }
+.jb p { margin: 0; }
+.jb .jt b { font-size: 1.4rem; color: var(--ink); } .jb .jt span { margin-left: 0.8rem; font-size: 1rem; color: var(--muted); }
+.jb .jn { font-size: 1.15rem; color: var(--body); } .jb .jn b { font-size: 1.6rem; color: var(--ink); font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; }
+.jb .jrow + p { margin-top: 0.3rem; }
+
+/* 16쪽: 답. 칸 테두리 없이 두 단, 아래에 두 답을 잇는 줄 */
+.ans2 { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); margin-top: 1.4rem; }
+.ans2 > div { padding-right: 3.2rem; }
+.ans2 > div + div { padding: 0 0 0 3.2rem; border-left: 1px solid rgba(255, 255, 255, 0.24); }
+.ans2 .aq { color: #8FB3F5; font-size: 1.1rem; font-weight: 700; margin: 0 0 0.4rem; }
+.ans2 .verdict { font-size: 2.3rem; line-height: 1.3; font-weight: 800; color: #fff; margin: 0 0 1.1rem; white-space: nowrap; }
+.ans2 .acap { font-size: 0.98rem; color: #9FB0CC; margin: 0 0 1.1rem; }
+.ans2 p { font-size: 1.36rem; line-height: 1.7; color: #E6ECF6; margin: 0; }
+.alink { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; margin-top: 2.4rem; padding-top: 1.8rem; border-top: 1px solid rgba(255, 255, 255, 0.24); }
+.alink .at { color: #F2C94C; font-weight: 800; font-size: 1.5rem; margin: 0; }
+.alink div p { font-size: 1.42rem; line-height: 1.7; color: #E6ECF6; margin: 0 0 0.45rem; }
+.alink div p:last-child { margin-bottom: 0; }
+
+/* ===== 2026-12-13 오후 ===== */
+/* 줄 끝에 한두 낱말만 남지 않게 한다 */
+.sc p, .sc li, .sc figcaption, .sc dd, .sc td { text-wrap: pretty; }
+/* 4쪽: 두 단의 아래를 맞춘다(단위 · 근거를 왼쪽 단 아래로) */
+.g2.eq { align-items: stretch; }
+.g2.eq .lcol { display: flex; flex-direction: column; }
+.g2.eq .lcol .push { margin-top: auto; }
+.g2.eq .lcol .src1:last-child { margin-bottom: 0; }
+.g2.eq .example { display: flex; flex-direction: column; }
+/* 10쪽: 막대 줄이 왼쪽 그래프의 어느 축인지 */
+.tbars .br span em { font-style: normal; font-size: 0.74rem; font-weight: 700; color: #fff; background: #5B6576; border-radius: 4px; padding: 0.05rem 0.35rem; margin-left: 0.4rem; white-space: nowrap; }
+/* 14쪽: 표와 아래 문장 사이를 띄운다 */
+#cities-cmp table + .wide1 { margin-top: 1.1rem; }
+/* 3쪽: 질문 제목이 두 줄이면 고르게 나눈다 */
+#q h3 { text-wrap: balance; }
+/* 16쪽: 이은 답의 첫 문장 */
+.alink div p b { color: #fff; font-weight: 800; }
+.alink div p { margin-bottom: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  #rq1-map.cur path { animation: none; }
+}
+
+/* 표지: 발표자 이름과 소속(2026-12-13). 이름을 앞에 굵게, 소속을 뒤에 옅게 */
+#top .kicker { margin-bottom: 1.1rem; }
+#top h1 { margin-bottom: 1.6rem; }
+#top .lede { line-height: 1.6; }
+.sc.hero#top .qpair { margin: 2.6rem 0 2.2rem; }
+#top .byline { margin: 0; display: grid; gap: 0.1rem; }
+#top .byline p { margin: 0; display: grid; grid-template-columns: 5.6rem auto; justify-content: start; align-items: baseline; }
+#top .byline b { color: #fff; font-weight: 700; font-size: 1.45rem; letter-spacing: 0.04em; }
+#top .byline span { font-size: 1.25rem; color: rgba(255,255,255,0.72); }
+
+/* ---------------- 2026-12-13 밤: 8 · 11 · 12 · 13쪽을 읽기 쉽게 ---------------- */
+/* 8쪽 질문 1 정리: 23곳을 점으로 */
+#rq1-ans h2 { color: #fff; font-size: 2.45rem; line-height: 1.35; margin: 0 0 1.8rem; max-width: 76rem; }
+#rq1-ans .a3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
+#rq1-ans .acard { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 1.2rem 1.4rem 1.3rem; }
+#rq1-ans .acard .tag { color: #8FB3F5; font-size: 1.02rem; font-weight: 700; margin: 0 0 0.3rem; }
+#rq1-ans .num { margin: 0 0 0.7rem; color: #fff; line-height: 1.1; }
+#rq1-ans .num b { font-size: 3.6rem; font-weight: 800; letter-spacing: -0.01em; color: #fff; }
+#rq1-ans .num span { font-size: 1.35rem; color: #C9D4E8; margin-left: 0.45rem; }
+#rq1-ans .num.two { margin-top: 1.1rem; }
+#rq1-ans .dots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.42rem; }
+#rq1-ans .dots i { display: block; aspect-ratio: 1; border-radius: 50%; box-sizing: border-box; }
+#rq1-ans i.w { background: #DCE4F2; }
+#rq1-ans i.y { background: #6EA8F0; }
+#rq1-ans i.s { background: #98A3B6; }
+#rq1-ans i.o { background: #EC7A6E; }
+#rq1-ans i.e { border: 2px solid rgba(255,255,255,0.38); }
+#rq1-ans i.ye { border: 2px solid #6EA8F0; }
+#rq1-ans .leg { display: flex; gap: 1.1rem; margin: 0.8rem 0 0; font-size: 1.02rem; color: #DCE4F2; }
+#rq1-ans .leg span { display: inline-flex; align-items: center; gap: 0.4rem; }
+#rq1-ans .leg i { width: 0.8rem; height: 0.8rem; border-radius: 50%; display: inline-block; }
+#rq1-ans .cap { margin: 0.8rem 0 0; font-size: 1.08rem; line-height: 1.5; color: #C9D4E8; }
+#rq1-ans .next { margin-top: 1.8rem; }
+
+/* 11쪽 유형별 도시 수 표 */
+#rq2-first .side-say { gap: 0.9rem; }
+#rq2-first .typetbl { width: 100%; border-collapse: collapse; font-size: 1.08rem; line-height: 1.3; }
+#rq2-first .typetbl th { font-size: 0.9rem; font-weight: 700; color: var(--muted); text-align: left; padding: 0 0.4rem 0.35rem; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+#rq2-first .typetbl th em { font-style: normal; font-weight: 400; }
+#rq2-first .typetbl th.n em { display: block; }
+#rq2-first .typetbl td { padding: 0.3rem 0.4rem; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 700; }
+#rq2-first .typetbl td em { font-style: normal; font-weight: 400; font-size: 0.92rem; color: var(--muted); margin-left: 0.3rem; }
+#rq2-first .typetbl td i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; margin-right: 0.5rem; }
+#rq2-first .typetbl .n { text-align: right; width: 5.6rem; font-variant-numeric: tabular-nums; }
+#rq2-first .typetbl td.n { font-size: 1.3rem; }
+#rq2-first .typetbl tr.hi td { background: #FFF3C4; }
+#rq2-first .tycap { margin: 0.55rem 0 0; font-size: 1.02rem; line-height: 1.5; color: var(--ink); }
+
+/* 12쪽 세 도시: 문단 대신 숫자 + 설명 */
+#s-story .story { grid-template-columns: 38rem minmax(0, 1fr); }
+#s-story .facts { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+#s-story .facts li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+#s-story .facts li > b { font-size: 1.55rem; font-weight: 800; color: var(--ink); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#s-story .facts span { font-size: 1.05rem; line-height: 1.45; color: var(--ink); }
+#s-story .facts em { display: block; font-style: normal; font-size: 0.92rem; color: var(--muted); }
+#s-story .c3 { width: 100%; border-collapse: collapse; margin-top: 0.9rem; font-size: 1.08rem; }
+#s-story .c3 th { font-size: 0.9rem; color: var(--muted); font-weight: 700; text-align: left; padding: 0 0.5rem 0.4rem; border-bottom: 2px solid var(--ink); }
+#s-story .c3 td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: middle; }
+#s-story .c3 td.c { font-weight: 800; font-size: 1.2rem; width: 4rem; }
+#s-story .c3 td.v { width: 13rem; }
+#s-story .c3 td.v b { font-size: 1.55rem; font-weight: 800; color: var(--ink); }
+#s-story .c3 td.v i { display: block; height: 0.42rem; border-radius: 3px; margin-top: 0.25rem; }
+#s-story .c3 td.v i.tk { background: var(--tk); } #s-story .c3 td.v i.se { background: var(--se); } #s-story .c3 td.v i.ld { background: var(--ld); }
+#s-story .fnote { margin: 0.8rem 0 0; font-size: 1rem !important; color: var(--muted); }
+
+/* 13쪽: 밝아진 도시의 상자는 조금 커진다 */
+#cities-3d .ycity { transition: opacity 0.45s, transform 0.45s, box-shadow 0.45s; transform-origin: 50% 100%; }
+#cities-3d .ycity.tk { transform-origin: 0 100%; } #cities-3d .ycity.ld { transform-origin: 100% 100%; }
+#cities-3d[data-focus="1"] .ycity.tk, #cities-3d[data-focus="2"] .ycity.se, #cities-3d[data-focus="3"] .ycity.ld { transform: scale(1.07); box-shadow: 0 10px 28px rgba(21,33,59,0.16); position: relative; z-index: 2; }

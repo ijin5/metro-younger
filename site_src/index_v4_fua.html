@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계 대도시는 젊어지는가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/v2.css">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<link rel="stylesheet" href="css/v3.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top">세계 대도시는 젊어지는가</a>
+  <nav id="toc">
+    <a href="#bg">문제의식</a><a href="#q">질문과 방식</a><a href="#rq1">질문 1</a><a href="#rq2">질문 2</a><a href="#cities">세 도시</a><a href="#types">세 유형</a><a href="#interp">해석</a><a href="#limits">한계</a><a href="#discuss">논의</a><a href="#refs">참고문헌</a>
+  </nav>
+  <button class="notebtn" id="notebtn" title="발표 메모 (N)">메모</button>
+  <button class="full" id="full" title="전체 화면 (F)">전체 화면</button>
+  <div id="progress"></div>
+</header>
+<div id="hud"></div>
+
+<main>
+<!-- ============ 표지 ============ -->
+<section class="sc hero dark" id="top" data-sec="top">
+  <div class="in">
+    <p class="kicker">스마트시티융합기술세미나 기말발표 · 2026.12.14 · [발표자 이름]</p>
+    <h1>세계 대도시는<br>젊어지는가</h1>
+    <p class="lede">나라 전체가 늙어 가는 가운데, 나라에서 가장 큰 도시는 <mark data-b="1">상대적으로 젊어지고</mark> 있을까. 젊어졌다면 도시 안에서 <mark data-b="2">어떤 나이가 어디로 움직였고</mark>, 다른 대도시와는 무엇이 달랐을까.</p>
+    <div class="qpair">
+      <a href="#rq1"><span>질문 1</span>나라에서 가장 큰 도시는 나라보다 젊어지는가</a>
+      <a href="#rq2"><span>질문 2</span>가장 큰 도시와 다른 대도시는 도시 안에서 무엇이 달랐는가</a>
+    </div>
+    <p class="hint">클릭 또는 <kbd>→</kbd> 다음 강조 · <kbd>←</kbd> 이전 · <kbd>↓</kbd> <kbd>↑</kbd> 화면 건너뛰기 · <kbd>N</kbd> 발표 메모 · <kbd>F</kbd> 전체 화면</p>
+  </div>
+  <aside class="note"><p>두 질문을 차례로 따라가며 무엇을 보았는지, 왜 그 지표를 골랐는지, 무엇이 보였는지를 정리했다.</p></aside>
+</section>
+
+<!-- ============ 1. 문제의식 ============ -->
+<section class="sc alt" id="bg" data-sec="bg">
+  <div class="in">
+    <p class="kicker">1 · 문제의식과 선행연구</p>
+    <h2>도시가 성장하면, <mark data-b="1">누가 어디에 사는지</mark>가 바뀐다</h2>
+    <div class="cards3">
+      <div class="card"><h3>도시개발과 주거 기회</h3><p class="small">Harvey (1989) · Swyngedouw 외 (2002)</p><p>도시 간 경쟁 속 성장 전략과 민간개발은 일하는 곳뿐 아니라 사는 기회도 다시 나눈다.</p></div>
+      <div class="card"><h3>도시의 성장과 구조</h3><p class="small">Anas 외 (1998) · Champion (2001)</p><p>도시 성장은 규모만이 아니라 중심지, 일자리, 주거의 배치가 바뀌는 과정이다.</p></div>
+      <div class="card"><h3>Superstar city</h3><p class="small">Gyourko · Mayer · Sinai (2013)</p><p>수요가 몰리는데 주택 공급이 비탄력적이면 집값과 거주자의 구성이 바뀐다.</p></div>
+    </div>
+    <p class="gapline fx" data-b="2">그런데 여러 나라의 대도시를 <mark data-b="2">같은 정의로 놓고 견준 연구</mark>는 찾기 어려웠고, 도시 전체의 평균만 보면 <mark data-b="3">도시 안에서 일어나는 재편</mark>이 가려진다. 이 연구는 이 두 빈자리에서 출발했다.</p>
+  </div>
+  <aside class="note"><p>세 갈래의 선행연구는 도시의 성장이 단지 인구 규모의 문제가 아니라, 어떤 사람이 도시의 어디에 살 수 있는지를 바꾸는 일이라는 점을 함께 보여 준다.</p><p>빈자리 ①: 대도시가 청년을 계속 끌어들이는지, 어떤 나이를 내보내는지를 여러 나라에서 같은 정의로 견준 연구. 빈자리 ②: 도시 평균 뒤의 도시 안 재편.</p></aside>
+</section>
+
+<!-- ============ 2. 질문과 방식 ============ -->
+<section class="sc" id="q" data-sec="q">
+  <div class="in">
+    <p class="kicker">2 · 두 질문과 살펴본 방식</p>
+    <h2>질문마다 하나의 비교 방식을 정하고, 그 방식으로 여러 나라 자료를 살폈다</h2>
+    <div class="plan">
+      <div class="card">
+        <p class="kicker">질문 1 · 도시권 전체</p>
+        <h3>나라에서 가장 큰 도시는 나라보다 젊어지는가</h3>
+        <dl>
+          <dt>비교 방식</dt><dd><mark data-b="1">도시권과 나라의 노년부양비 차이</mark>가 10년 동안 어떻게 바뀌었는지 견준다</dd>
+          <dt>살펴본 자료</dt><dd>나라별 가장 큰 도시권 22곳(22개국)을 먼저 보고, 다른 대도시까지 넣은 OECD 도시권 110곳과 나라별 수도 · 2티어 도시 60곳(24개국)에 견주었다. 보조 16곳은 각국 통계청 평균연령이다</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <p class="kicker">질문 2 · 도시 안</p>
+        <h3>가장 큰 도시와 다른 대도시는 도시 안에서 무엇이 달랐는가</h3>
+        <dl>
+          <dt>비교 방식</dt><dd>도시를 도심에서 같은 거리로 잘라, <mark data-b="2">같은 세대가 10년 뒤 어느 띠에 얼마나 남았는지</mark> 견준다</dd>
+          <dt>살펴본 자료</dt><dd>대도시권 73곳(나라별 가장 큰 도시 13곳과 다른 대도시 60곳)의 기초 단위 연령별 인구, 7개국 51곳의 주거비·일자리·주택 통계, 도쿄·서울·런던의 기초 단위 지도와 영국 이동 자료</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="common">두 질문 모두 <mark data-b="3">모든 값을 나라와 견주었다</mark>(도시 − 나라, 또는 나라 = 1). 나라 전체가 늙어 가고 있어, 절대값으로 보면 거의 모든 도시가 늙어 보이기 때문이다.</p>
+  </div>
+  <aside class="note"><p>미리 세운 가설을 검증하기보다, 질문에 답하는 데 필요한 비교 방식을 먼저 정하고 그 방식에 맞는 자료를 넓게 모아 보는 탐색 연구로 진행했다.</p><p>기간은 대부분 약 10년(주로 2013→2023, 2012→2022, 2015→2025)이고, 인구는 외국인을 포함한 총인구다.</p></aside>
+</section>
+
+<!-- ============ 3. 질문 1 ============ -->
+<section class="sc alt" id="rq1" data-sec="rq1">
+  <div class="in">
+    <p class="kicker">3 · 질문 1 · 나라에서 가장 큰 도시는 나라보다 젊어지는가</p>
+    <p class="why2">나라에서 가장 큰 도시가 나라보다 젊어지는지 늙어 가는지 이해하기 위해</p>
+    <p class="use2"><mark data-b="1"><b>노년부양비 격차</b></mark>를 이용했다</p>
+    <div class="g2">
+      <div class="fbig">
+        <div class="f"><span>노년부양비</span>65세 이상 인구 ÷ 15~64세 인구 × 100</div>
+        <div class="f"><span>격차</span><mark data-b="2">도시권 노년부양비 − 나라 노년부양비</mark> (%p)</div>
+        <div class="f"><span>10년 변화</span>끝 해 격차 − 처음 해 격차</div>
+      </div>
+      <div class="box">
+        <p class="tag">읽는 법</p>
+        <ul class="read">
+          <li><b>격차 &lt; 0</b><span>나라보다 젊다</span></li>
+          <li><b>−1%p 이하</b><span><mark data-b="3">10년 동안 ‘젊어짐’</mark></span></li>
+          <li><b>±1%p 안</b><span>‘유지’</span></li>
+          <li><b>+1%p 이상</b><span>‘늙어짐’ · 기준을 ±0.5, ±2%p로도 다시 셈</span></li>
+        </ul>
+        <p class="src1"><b>근거</b> 고령화의 기본 지표(Preston 외 1989) · OECD 『Regions and Cities at a Glance 2024』의 도시권-나라 비교 · 지역 고령화 격차의 수렴(Kashnitsky 외 2017)</p>
+        <p class="src1"><b>다시 셈</b> 0~14세를 더한 총부양비로 계산하면 가장 큰 도시 22곳 중 21곳이 나라보다 낮고 10년 판정은 16 · 3 · 3이다. 110곳 전체로는 83곳, 50 · 33 · 27이다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p><b>근거</b> 노년부양비는 인구 고령화를 나타낼 때 쓰는 기본 지표다(Preston, Himes &amp; Eggers 1989). OECD는 『Regions and Cities at a Glance 2024』에서 도시권의 노년부양비를 나라 값과 견주어 보여 주며, 이 연구도 같은 OECD 도시권 부양비 자료와 같은 비교 방식을 따랐다. 지역과 나라의 고령화 격차가 시간이 지나며 좁혀지는지 보는 방식은 Kashnitsky 외(2017)에서 가져왔다.</p><p><b>평균연령이 아닌 이유</b> OECD 도시권 자료는 0~14세, 15~64세, 65세 이상의 세 구간으로만 나와 평균연령을 계산할 수 없다. 세 구간으로 계산되는 부양비를 쓰면 22개국 110곳을 같은 정의로 견줄 수 있다.</p><p><b>±1%p 기준</b> 작은 오르내림을 변화로 읽지 않으려고 둔 기준이다.</p><p><b>총부양비로 다시 셈</b> 흔히 부양비라고 하면 (0~14세 + 65세 이상) ÷ 15~64세 × 100인 총부양비를 말한다. 분모가 같아 총부양비 격차는 노년 격차와 유소년 격차의 합이므로 110곳 모두 다시 계산했다. 끝 해에 나라보다 낮은 곳은 83곳(노년부양비 89곳), 10년 판정은 50 · 33 · 27(46 · 46 · 18), 처음 격차와 10년 변화의 기울기는 −0.05(95% 구간 −0.21 ~ +0.12)였다. 두 지표의 10년 변화는 상관 0.90이다. 판정이 바뀐 21곳은 대부분 아이 쪽 변화 때문이다. 덴버 · 애틀랜타 · 로스앤젤레스 · 시카고처럼 아이가 나라보다 줄어 총부양비가 내려간 곳은 ‘젊어짐’으로, 몬트리올 · 후쿠오카 · 퍼스처럼 아이가 늘어난 곳은 ‘늙어짐’으로 읽혀 나이와 반대 방향이 된다. 그래서 고령화를 묻는 질문 1의 본 지표는 노년부양비로 두었다.</p></aside>
+</section>
+
+<section class="sc" id="rq1-ex" data-sec="rq1">
+  <div class="in">
+    <p class="kicker">3 · 질문 1 · 계산 예와 함께 본 것</p>
+    <h2>계산 예: 서울 도시권은 나라보다 덜 늙어 ‘젊어짐’으로 읽는다</h2>
+    <div class="gside" style="grid-template-columns:minmax(0,1fr) 34rem">
+      <div class="example">
+        <p class="ex-t">서울 도시권 (OECD 정의: 서울 · 인천 · 경기 대부분의 통근권)</p>
+        <table>
+          <tr><th></th><th class="n">2013</th><th class="n">2023</th></tr>
+          <tr><td>서울 도시권 노년부양비</td><td class="n">13.6</td><td class="n">22.9</td></tr>
+          <tr><td>나라 노년부양비</td><td class="n">16.7</td><td class="n">27.1</td></tr>
+          <tr><td><b>격차</b></td><td class="n"><b>−3.1</b></td><td class="n"><b>−4.2</b></td></tr>
+        </table>
+        <p class="say" style="margin:1.2rem 0 0">나라도 서울 도시권도 늙었지만, 격차가 <mark data-b="1">−3.1에서 −4.2로</mark> 1.1%p 더 벌어져 <mark data-b="2">‘젊어짐’</mark>으로 읽는다.</p>
+      </div>
+      <div>
+        <p class="tag"><mark data-b="3">같은 질문을 다른 각도에서 함께 보았다</mark></p>
+        <ul class="mini fx" data-b="3">
+          <li><b>유소년부양비 격차</b>아이 쪽에서도 도시가 나라와 다르게 변하는지</li>
+          <li><b>나라별 수도와 2티어 도시 60곳</b>수도만 특별히 젊어지는지 (한국은 행정 시)</li>
+          <li><b>평균연령 차 16곳</b>OECD 값이 없는 곳을 각국 통계청 값으로 채움 (±0.3세)</li>
+          <li><b>출발점과 변화의 관계</b>처음에 젊었던 곳이 더 젊어지는지 (β-수렴)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>유소년부양비 격차 = 0~14세 ÷ 15~64세 × 100, 도시권 − 나라. 나라별 수도와 2티어 도시는 24개국 60곳이며 한국은 서울·부산·인천을 행정 시(OECD TL3) 단위로 보았다. 출발점과 변화의 관계는 10년 변화를 처음 해 격차에 회귀한 기울기로 보았다(Barro &amp; Sala-i-Martin 1992; Kashnitsky 외 2017).</p></aside>
+</section>
+
+<section class="sc alt" id="rq1-top" data-sec="rq1">
+  <div class="in">
+    <p class="kicker">3 · 질문 1 · 무엇이 보였나 · 나라별 가장 큰 도시 22곳</p>
+    <h2>나라에서 가장 큰 도시는 <mark data-b="1">거의 모두 나라보다 젊었고</mark>, 10년 사이 <mark data-b="2">늙어 간 곳은 없었다</mark></h2>
+    <div class="stats">
+      <div class="stat"><b><mark data-b="1">21 / 22</mark></b><span>2023년에 나라보다 젊은 가장 큰 도시</span></div>
+      <div class="stat"><b><mark data-b="2">15 · 7 · 0</mark></b><span>10년 동안 젊어짐 · 유지 · 늙어짐 (±1%p)</span></div>
+      <div class="stat dm" data-b="3"><b>18 · 3 · 1</b><span>기준을 ±0.5%p로 했을 때</span></div>
+      <div class="stat dm" data-b="3"><b>10 · 12 · 0</b><span>기준을 ±2%p로 했을 때</span></div>
+    </div>
+    <p class="say">22개국에서 인구가 가장 많은 도시권을 하나씩 골랐다. 나라보다 젊지 않은 곳은 부에노스아이레스 하나였다. 15곳은 10년 동안 나라와의 차이가 더 벌어졌고 <mark data-b="4">나머지 7곳은 그대로였다</mark>.</p>
+    <p class="src1"><b>고른 기준</b> 2015년 OECD 도시권(FUA) 인구가 가장 큰 곳. 끝 해 인구로 고르면 그사이 커진 도시가 뽑히기 쉬워 처음 해에 가까운 해의 인구를 썼다. OECD 지역 값만 있는 튀르키예 · 아르헨티나 · 남아공 · 그리스는 그 지역 값(튀르키예는 이스탄불)이다.</p>
+  </div>
+  <aside class="note"><p>고른 22곳: 리스본 · 바르샤바 · 파리 · 밀라노 · 코펜하겐 · 도쿄·요코하마 · 빈 · 오슬로 · 런던 · 베를린 · 암스테르담 · 시드니 · 브뤼셀 · 스톡홀름 · 서울·인천 · 이스탄불 · 토론토 · 뉴욕 · 부에노스아이레스 · 마드리드 · 요하네스버그 · 아테네. 이탈리아는 로마보다 밀라노 도시권이 크다(2015년 498만 명).</p><p>시드니와 멜버른은 인구가 거의 같다(2015년 481만 · 467만 명, 2024년에는 멜버른이 약 6천 명 많다). 멜버른으로 바꿔 계산해도 21 / 22와 15 · 7 · 0은 그대로였다. 기간은 대부분 2013→2023이고 토론토는 2011→2021, 부에노스아이레스는 2010→2020, 요하네스버그는 2012→2022이다.</p><p>총부양비로 다시 세면 22곳 중 21곳이 나라보다 낮고, 10년 판정은 16 · 3 · 3이다. 늙어짐 3곳은 OECD 지역 값을 쓴 부에노스아이레스 · 요하네스버그 · 아테네다. 같은 나라 다른 도시보다 더 내려간 가장 큰 도시는 여전히 16개국 중 15개국이다(예외 베를린).</p></aside>
+</section>
+
+<section class="sc" id="rq1-top2" data-sec="rq1">
+  <div class="in fill">
+    <p class="kicker">3 · 질문 1 · 가장 큰 도시와 같은 나라의 다른 도시</p>
+    <h2>같은 나라 안에서도 <mark data-b="1">가장 큰 도시가 다른 도시보다 더 젊어졌다</mark></h2>
+    <div class="gside grow" style="grid-template-columns:minmax(0,1fr) 30rem">
+      <figure>
+        <div class="chart" id="r1top"></div>
+        <figcaption>점 하나가 한 나라의 가장 큰 도시권(22곳). 찬 점의 색은 판정(±1%p), 빈 회색 원은 같은 나라 다른 도시권의 평균(도시권이 두 곳 이상인 16개국). 가운데 띠는 ±1%p.</figcaption>
+      </figure>
+      <div class="side-say">
+        <div><p class="tag">같은 나라 다른 도시보다 더 젊어진 나라</p><div class="big"><mark data-b="1">15 / 16</mark></div><p class="small" style="margin:0">예외는 스웨덴 하나(스톡홀름 −1.1%p, 예테보리 · 말뫼 평균 −1.7%p)</p></div>
+        <p>10년 변화의 중앙값은 가장 큰 도시 22곳이 <mark data-b="2">−1.75%p</mark>, 같은 자료의 다른 도시권 88곳이 −0.31%p였다.</p>
+        <p class="fx" data-b="3">처음 해 격차에 10년 변화를 회귀한 기울기는 −0.05(95% 구간 −0.40 ~ +0.12)여서, 가장 큰 도시끼리 보아도 출발점과 변화 사이의 관계는 뚜렷하지 않았다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>같은 나라 도시권 가운데 가장 많이 젊어진 곳이 가장 큰 도시인 나라는 16개국 중 9개국이다. 가장 큰 도시와 나머지 도시 평균의 차이는 중앙값 −1.0%p였다.</p><p>뒤에 나오는 수도 비교는 행정 시 단위라 이 장의 도시권 값과 다르다. 서울은 행정 시로 −0.1%p(유지), 서울·인천 도시권으로 −1.1%p(젊어짐)이다. 부트스트랩은 도시를 다시 뽑아 10,000번 계산했다.</p></aside>
+</section>
+
+<section class="sc alt" id="rq1-how" data-sec="rq1">
+  <div class="in fill">
+    <p class="kicker">3 · 질문 1 · 가장 큰 도시는 어떻게 젊어졌나</p>
+    <h2>가장 큰 도시의 젊어짐은 <mark data-b="1">15~64세가 나라보다 빨리 늘어난 데서</mark> 왔다</h2>
+    <div class="gside grow" style="grid-template-columns:minmax(0,1fr) 30rem">
+      <figure>
+        <div class="chart" id="r1how"></div>
+        <figcaption>OECD 도시권 값이 있는 가장 큰 도시 18곳, 2015→2020. 나이대별 인구 증가율에서 나라의 증가율을 뺀 값(로그 증가율, %p). 위에서부터 나라 대비 노년부양비가 많이 낮아진 순서.</figcaption>
+      </figure>
+      <div class="side-say">
+        <div><p class="tag">15~64세가 나라보다 더 늘어난 곳</p><div class="big"><mark data-b="1">17 / 18</mark></div><p class="small" style="margin:0">중앙값 +2.8%p, 둘째 이하 도시 87곳은 +0.5%p. 예외는 뉴욕 하나다.</p></div>
+        <p>65세 이상은 나라와 거의 같은 속도로 늘었다. 중앙값은 <mark data-b="2">+0.1%p</mark>이고, 나라보다 빨리 는 곳은 18곳 중 9곳이었다.</p>
+        <p class="fx" data-b="3">0~14세도 15곳에서 나라보다 더 늘었다. 아이가 일하는 나이와 함께 늘어서, 유소년부양비 격차의 10년 변화는 중앙값 −0.2%p로 거의 그대로였다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>노년부양비는 65세 이상 ÷ 15~64세라서, 나라 대비 노년부양비의 로그 변화는 (65세 이상 증가율 차) − (15~64세 증가율 차)로 정확히 나뉜다. 나라 대비 노년부양비가 낮아진 15곳 중 13곳은 15~64세 쪽의 몫이 더 컸다. OECD 원자료가 2010 · 2015 · 2020 · 2024년이라 18곳 모두 값이 있는 2015→2020으로 계산했다. 이 5년 값과 앞 장의 10년 변화는 순위상관 0.82로 같은 방향이다.</p><p>뉴욕은 2015→2020 도시권 인구가 줄어든 것으로 나오는데, 미국 인구 추계의 기준이 2020년 센서스로 바뀐 영향인지는 확인하지 못했다. 런던과 마드리드도 이 5년만 보면 나라 대비 노년부양비가 조금 올랐다(+0.4, +0.6%p).</p></aside>
+</section>
+
+<section class="sc" id="rq1-share" data-sec="rq1">
+  <div class="in fill">
+    <p class="kicker">3 · 질문 1 · 가장 큰 도시의 크기와 서울</p>
+    <h2>나라 인구에서 차지하는 몫이 큰 도시가 <mark data-b="1">더 젊어진 것은 아니었다</mark></h2>
+    <div class="gside grow" style="grid-template-columns:minmax(0,1fr) 30rem">
+      <figure>
+        <div class="chart" id="r1share"></div>
+        <figcaption>가로: 2015년 나라 인구 중 그 도시권의 비중(%), 세로: 노년부양비 격차의 10년 변화(%p). 점 하나가 한 나라의 가장 큰 도시권(18곳). 가운데 띠는 ±1%p.</figcaption>
+      </figure>
+      <div class="side-say">
+        <div><p class="tag">나라 인구 비중과 10년 변화의 순위상관</p><div class="big"><mark data-b="1">−0.10</mark></div><p class="small" style="margin:0">95% 구간 −0.60 ~ +0.40. 2015→2020 인구 증가(나라 대비)와도 −0.29(−0.72 ~ +0.26)로 뚜렷하지 않았다.</p></div>
+        <p>서울·인천은 나라 인구의 <mark data-b="2">46%</mark>로 18곳 중 비중이 가장 컸다. 15~64세는 나라보다 2.9%p 더 늘었지만 65세 이상도 2.0%p 더 늘어, 2015→2020 나라 대비 노년부양비는 0.9%p만 낮아졌다.</p>
+        <p class="fx" data-b="3">같은 나라의 둘째 이하 도시와 견주면, 15~64세가 그 도시들보다 더 늘어난 가장 큰 도시는 <mark data-b="3">15개국 중 11개국</mark>이었다. 서울·인천은 그 차이가 +5.6%p로 가장 컸다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>비중은 OECD 도시권 인구 ÷ 나라 인구(2015). 비중이 큰 곳은 서울·인천 46% · 코펜하겐 37% · 빈 34% · 브뤼셀 30%, 작은 곳은 베를린 6% · 뉴욕 6% · 밀라노 8% · 바르샤바 9%였다. 순위상관의 구간은 도시를 다시 뽑는 부트스트랩 10,000번이다. 18곳뿐이라 구간이 넓다.</p><p>서울·인천은 15~64세 증가가 다른 한국 도시권보다 5.6%p 컸고, 65세 이상 증가도 2.7%p 컸다. 한국에서 15~64세가 가장 많이 는 도시권이면서 65세 이상도 함께 빨리 늘었다.</p></aside>
+</section>
+
+<section class="sc alt" id="rq1-seen" data-sec="rq1">
+  <div class="in">
+    <p class="kicker">3 · 질문 1 · 다른 대도시까지 넣은 110곳</p>
+    <h2>다른 대도시까지 넣으면 10년 사이 모두 더 젊어진 것은 아니었다</h2>
+    <div class="stats">
+      <div class="stat"><b><mark data-b="1">89 / 110</mark></b><span>2023년에 나라보다 젊은 도시권</span></div>
+      <div class="stat"><b><mark data-b="2">46 · 46 · 18</mark></b><span>10년 동안 젊어짐 · 유지 · 늙어짐 (±1%p)</span></div>
+      <div class="stat dm" data-b="3"><b>59 · 27 · 24</b><span>기준을 ±0.5%p로 했을 때</span></div>
+      <div class="stat dm" data-b="3"><b>26 · 77 · 7</b><span>기준을 ±2%p로 했을 때</span></div>
+    </div>
+    <p class="say">OECD 도시권 110곳 전체에서 나라와의 차이가 더 벌어진 곳은 46곳이었다. 46곳은 그대로였고 18곳은 오히려 나라 쪽으로 늙어 갔다. 늙어 간 18곳은 모두 그 나라의 둘째 이하 도시였다(가장 큰 도시를 뺀 88곳의 판정 31 · 39 · 18). 기준을 바꿔도 ‘모두 더 젊어진다’는 그림은 나오지 않았고, 도시권이 두 곳 이상인 <mark data-b="4">16개국 중 10개국</mark>은 같은 나라 안에서도 판정이 섞였다.</p>
+  </div>
+</section>
+
+<section class="sc" id="rq1-map" data-sec="rq1">
+  <div class="in fill">
+    <p class="kicker">3 · 질문 1 · 세계 지도</p>
+    <h2>점의 색을 <mark data-b="1">‘10년 변화’</mark>로 바꾸면 <mark data-b="2">같은 나라 안에서도</mark> 판정이 섞여 있다</h2>
+    <figure class="grow">
+      <div class="ix-row">
+        <div class="ix-map" id="r1map"></div>
+        <div class="ix-side">
+          <p class="seg-label">점의 색</p>
+          <div class="seg" id="r1metric"></div>
+          <div class="ix-legend" id="r1legend"></div>
+          <div class="ix-info" id="r1info"><h4>점에 마우스를 올려 보세요</h4>그 도시권의 노년부양비(도시·나라), 격차, 10년 변화와 판정이 나온다. 왼쪽 위 단추로 지역을 확대한다.</div>
+        </div>
+      </div>
+      <figcaption>OECD 도시권(FUA) 110곳과 OECD 값이 없는 보조 16곳(속 빈 회색 원). 대부분 2013→2023. 자료: OECD Regions and Cities</figcaption>
+    </figure>
+  </div>
+  <aside class="note"><p>튀르키예·아르헨티나·남아공·그리스는 OECD 지역(TL2·TL3) 값이다. 지도는 클릭한 뒤에 휠로 확대된다.</p></aside>
+</section>
+
+<section class="sc alt" id="rq1-beta" data-sec="rq1">
+  <div class="in fill">
+    <p class="kicker">3 · 질문 1 · 출발점과 변화</p>
+    <h2>처음에 젊었던 도시권이 더 젊어진 것은 아니었다</h2>
+    <div class="gside grow" style="grid-template-columns:minmax(0,1fr) 30rem">
+      <figure>
+        <div class="chart" id="r1scatter"></div>
+        <figcaption>가로: 처음 해 노년부양비 격차, 세로: 10년 변화. 점 하나가 도시권 하나(110곳). 가운데 띠는 ±1%p, 선은 최소제곱 회귀선.</figcaption>
+      </figure>
+      <div class="side-say">
+        <div><p class="tag">처음 해 격차 → 10년 변화의 기울기</p><div class="big"><mark data-b="1">−0.015</mark></div><p class="small" style="margin:0">95% 구간 −0.13 ~ +0.10 (도시권을 다시 뽑는 부트스트랩)</p></div>
+        <p>0에 가까워, 처음에 얼마나 젊었는지와 그 뒤의 변화 사이에 <mark data-b="2">뚜렷한 관계가 보이지 않았다</mark>.</p>
+        <p class="fx" data-b="3">젊은 곳이 더 젊어지는 <b>쏠림</b>도, 나라 쪽으로 되돌아가는 <b>수렴</b>도 아니었다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sc" id="rq1-core" data-sec="rq1">
+  <div class="in fill">
+    <p class="kicker">3 · 질문 1 · 나라별 수도와 2티어 도시</p>
+    <h2>질문 1의 잣대로는 <mark data-b="1">도쿄와 런던이 같은 무리</mark>, 서울은 다른 무리에 든다</h2>
+    <div class="gside grow" style="grid-template-columns:minmax(0,1fr) 27rem">
+      <figure>
+        <div class="chart" id="r1core"></div>
+        <div class="clusters" id="r1clusters"></div>
+      </figure>
+      <div class="side-say">
+        <p>수도가 그 나라에서 가장 많이 젊어진 경우는 <b>도쿄 하나</b>였다.</p>
+        <p><b>A 무리</b> 수도 10년 변화 −2.5 ~ −2.1%p<br>도쿄 −2.4 · 런던 −2.2%p</p>
+        <p><b>B 무리</b> ±0.5%p 안<br>서울 −0.1%p(유지) · 워싱턴</p>
+        <p class="fx" data-b="2">같은 A 무리 안에서도 질문 2에서 본 모습은 <mark data-b="2">도쿄형 · 서울형 · 런던형으로 갈린다</mark>.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>가로축은 수도의 10년 변화 순서라 값이 비슷한 수도끼리 이웃한다. 찬 점은 수도, 빈 점은 2티어·제1도시. 색은 판정(파랑 젊어짐 · 회색 유지 · 빨강 늙어짐). A 무리: 코펜하겐(서울형) · 도쿄(도쿄형) · 빈(도쿄형) · 오슬로 · 런던(런던형) · 베를린. B 무리: 서울·워싱턴(서울형), 아테네(도쿄형).</p><p>핵심 도시들의 판정이 모두 같은 나라는 23개국 중 12개국이었다. 한국은 행정 시로 보면 서울은 그대로(−0.1%p), 인천은 젊어지고(−1.1%p), 부산은 빠르게 늙었다(+4.6%p). 한국은 행정 시(OECD TL3), 브라질은 2008→2018 주 단위.</p></aside>
+</section>
+
+<section class="sc dark" id="rq1-ans" data-sec="rq1">
+  <div class="in">
+    <p class="kicker">질문 1에 대해 보인 것</p>
+    <p class="say">나라에서 가장 큰 도시는 거의 모두 나라보다 젊었고(<mark data-b="1">22곳 중 21곳</mark>), 10년 사이 <mark data-b="2">15곳이 더 젊어졌으며 늙어 간 곳은 없었다</mark>. 같은 나라의 다른 도시와 견주어도 16개국 중 15개국에서 가장 큰 도시가 더 젊어졌다.</p>
+    <p class="say fx" data-b="3">이 젊어짐은 주로 <mark data-b="3">15~64세가 나라보다 빨리 늘어난 데서</mark> 왔고, 65세 이상은 나라와 비슷한 속도로 늘었다. 다른 대도시까지 넣은 110곳에서는 46곳만 더 젊어졌고, 늙어 간 18곳은 모두 둘째 이하 도시였다.</p>
+    <p class="next fx" data-b="4">도시권 전체의 값으로는 15~64세 가운데 어떤 나이가 도시 안 어디에서 늘었는지 보이지 않는다. 질문 2에서는 가장 큰 도시와 다른 대도시를 함께 놓고 <mark data-b="4">도시 안을 들여다보았다</mark>.</p>
+  </div>
+</section>
+
+<!-- ============ 4. 질문 2 ============ -->
+<section class="sc alt" id="rq2" data-sec="rq2">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 가장 큰 도시와 다른 대도시는 도시 안에서 무엇이 달랐는가</p>
+    <p class="why2">도시 안에서 도심과 외곽의 나이 변화를 같은 조건으로 견주기 위해</p>
+    <p class="use2">도심에서 같은 반경으로 자른 <mark data-b="1"><b>거리 띠</b></mark>를 이용했다</p>
+    <div class="split">
+      <div>
+        <ul class="read">
+          <li><b>중심</b><span>시청이나 중앙역</span></li>
+          <li><b>띠</b><span><mark data-b="2">0~15km(도심) · 15~30km · 30~60km</mark></span></li>
+          <li><b>나누기</b><span>기초 단위(구·시군·시정촌)의 연령별 인구를 원 안에 든 <mark data-b="3">넓이 비율만큼</mark> 띠에 나눔</span></li>
+          <li><b>크기</b><span>15km 원 707㎢ ≈ 서울시 605㎢</span></li>
+        </ul>
+        <p class="src1"><b>근거</b> 인구밀도 경사(Clark 1951) · 도심과 교외로 본 도시 성장 단계(van den Berg 외 1982) · 같은 기준으로 도시를 잡는 기능적 도시권(OECD 2012). 띠 경계를 네 가지로 바꿔도 도시 순서는 거의 같았다(순위상관 0.97 이상).</p>
+      </div>
+        <svg viewBox="0 0 620 620" role="img" aria-label="도심에서 15, 30, 60km 원으로 자른 세 띠">
+          <circle cx="310" cy="310" r="296" fill="#DCE6F4" stroke="#15213B" stroke-width="2.5"/>
+          <circle cx="310" cy="310" r="148" fill="#EEF3FA" stroke="#15213B" stroke-width="2.5"/>
+          <circle cx="310" cy="310" r="74" fill="#FFFFFF" stroke="#15213B" stroke-width="2.5"/>
+          <circle cx="310" cy="310" r="7" fill="#15213B"/>
+          <text x="310" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#15213B">도심</text>
+          <text x="310" y="350" text-anchor="middle" font-size="22" fill="#3E4A5E">0~15km</text>
+          <text x="310" y="208" text-anchor="middle" font-size="26" font-weight="700" fill="#15213B">15~30km</text>
+          <text x="310" y="72" text-anchor="middle" font-size="26" font-weight="700" fill="#15213B">30~60km</text>
+          <text x="310" y="560" text-anchor="middle" font-size="22" fill="#3E4A5E">중심 = 시청 · 중앙역</text>
+        </svg>
+    </div>
+  </div>
+  <aside class="note"><p>도시권 평균 뒤에서 어떤 나이가 어디로 움직였는지를 보았다. 질문 1에서 나눈 도시권 유형으로는 이 차이가 갈리지 않았다. 질문 2의 세 모습과 질문 1의 유형이 모두 있는 18곳을 겹쳐 보면, 세 모습 모두 ‘처음부터 젊고 더 젊어진’ 도시권이 가장 많았다(4 · 3 · 4곳).</p><p><b>왜 행정 경계가 아닌가</b> 시 경계는 도시마다 넓이가 다르다. 서울의 교외(경기도)는 서울시 값에서 빠지고, 도쿄의 서쪽 교외는 도쿄도 값에 들어간다. 넓이 비율로 나누는 것은 단위 안에서 인구가 고르게 산다고 가정한 것이다.</p></aside>
+</section>
+
+<section class="sc" id="rq2-coh" data-sec="rq2">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 세대 순유입률</p>
+    <p class="why2">띠마다 어느 나이가 들어오고 나갔는지 보기 위해, 같은 출생 세대를 10년 뒤까지 따라가는</p>
+    <p class="use2"><mark data-b="1"><b>세대 순유입률</b></mark>을 이용했다</p>
+    <div class="fbig"><div class="f"><span>계산</span>(끝 해 그 띠의 세대 ÷ 처음 해 같은 세대) ÷ <mark data-b="2">나라의 같은 비율</mark> − 1</div></div>
+    <p class="small" style="margin:0.7rem 0 1.4rem">나라 비율로 나누면 사망과 해외 이동의 몫이 빠지고 나라 안 이동만 남는다(생존율법, United Nations 1970). 0보다 크면 그 세대가 나라 기준보다 더 남은 것(들어옴), 작으면 덜 남은 것(나감). 세 세대: <b>20대</b>(10대→20대) · <b>30대</b>(30대→40대) · <b>아이</b>(0~9세→10대)</p>
+    <div class="example fx" data-b="3">
+      <p class="ex-t">계산 예 · 서울 도심(0~15km), 30대 → 40대 세대, 2015 → 2025</p>
+      <div class="chain">
+        <div><p class="small">① 그 띠</p>2015년 30대 <b>156.8만 명</b> → 2025년 40대 <b>129.1만 명</b><div class="big">0.823</div></div>
+        <div class="ar">→</div>
+        <div><p class="small">② 나라 전체의 같은 세대</p>사망과 해외 이동만큼 조금 줄었다<div class="big">0.993</div></div>
+        <div class="ar">→</div>
+        <div><p class="small">③ 0.823 ÷ 0.993 − 1</p>나라 기준보다 약 <b>26.6만 명</b> 덜 남았다<div class="big se"><mark data-b="3">−17%</mark></div></div>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p><b>세 세대를 고른 이유</b> 이동은 20대 초에 가장 많고(Rogers &amp; Castro 1981), 아이를 계획하거나 키우는 가구는 교외로 옮기는 경향이 있다(Kulu &amp; Boyle 2009).</p></aside>
+</section>
+
+<section class="sc alt" id="rq2-types" data-sec="rq2">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 3가지 유형</p>
+    <h2>30대가 도심에 남는지, 바깥 띠로 가는지, 권역 밖으로 나가는지</h2>
+    <div class="g2">
+      <ol class="rule">
+        <li>도심 20대 순유입률이 <mark data-b="1">+10% 이상</mark>인 도시만 본다 (20대가 도심으로 모이는 도시)</li>
+        <li>그중 도심 30대가 <mark data-b="2">−5% 이상</mark>이면 30대가 도심에 머무는 모습</li>
+        <li>도심 30대가 −10% 이하이면 <mark data-b="3">60km 안 전체의 30대</mark>를 본다. −5%보다 크면 바깥 띠가 받아 주는 모습, −5% 이하이면 권역 밖으로 나가는 모습 (그 사이는 중간)</li>
+      </ol>
+      <div>
+        <div class="types3 fx" data-b="4">
+          <div class="t1"><b class="tk">도쿄형 · 20곳</b>30대가 도심에 머문다</div>
+          <div class="t2"><b class="se">서울형 · 16곳</b>바깥 띠가 받는다</div>
+          <div class="t3"><b class="ld">런던형 · 8곳</b>권역 밖으로 나간다</div>
+        </div>
+        <div class="box fx" data-b="4" style="margin-top:1.2rem">
+          <p class="tag">문턱 없이 읽는 두 값</p>
+          <p style="font-size:1.08rem"><b>교환 비율</b> = 도심 30대 순유출 ÷ 도심 20대 순유입 (20대 100명이 들어올 때 30대가 몇 명 나가나)<br><b>권역 흡수율</b> = 15~60km가 받은 30대 ÷ 도심이 내보낸 30대 · 서울은 98%와 77%</p>
+        </div>
+        <p class="src1"><b>근거</b> 대도시권을 젊은 층의 거주 특성으로 나눠 견주는 설계(Moos 외 2019). 문턱은 이 연구의 임시값이며 정수 %로 반올림해 적용했다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>문턱을 바꾸면 68~78%만 같은 유형으로 남아, 문턱 없이 읽을 수 있는 교환 비율과 권역 흡수율을 함께 계산했다.</p></aside>
+</section>
+
+<section class="sc" id="rq2-seen" data-sec="rq2">
+  <div class="in fill">
+    <p class="kicker">4 · 질문 2 · 무엇이 보였나 · 대도시권 73곳</p>
+    <h2>20대가 많이 드는 도심일수록 30대가 더 많이 빠져나갔다</h2>
+    <div class="ix-row grow">
+      <div class="chart" id="r2scatter"></div>
+      <div class="ix-side">
+        <div><p class="tag">도심 20대 × 도심 30대 순유입률</p><div class="big"><mark data-b="1">상관 <span id="r2r"></span></mark></div><p class="small" style="margin:0.2rem 0 0">p &lt; 0.001 (순열검정 1만 회) · 95% 구간 −0.68 ~ −0.30 (도시를 다시 뽑는 부트스트랩 1만 회)</p><p class="small" style="margin:0.2rem 0 0">67곳(인천·요코하마·교토·고베·워싱턴·볼티모어 제외) · 띠 경계를 바꿔도 −0.44 ~ −0.58</p></div>
+        <div class="ix-legend" id="r2types"></div>
+        <p class="ix-note">점선은 유형을 나눈 문턱이다. 점에 마우스를 올리면 띠별 30대 값이 나오고, 범례를 눌러 유형을 끄고 켤 수 있다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>나이를 5세씩, 기간을 5년씩 나눠 보면 서울형과 런던형 도시는 30대 초에 도심에서 순유출로 돌아서고 30대 후에 가장 크게 빠졌다(뒤 5년 평균 서울형 −12%, 런던형 −16%). 앞뒤 5년 값이 모두 있는 59곳 중 44곳은 두 구간에서 같은 유형이었고, 런던·뉴욕·시드니·멜버른은 뒤 5년에 서울형에서 런던형으로 바뀌었다(뒤 5년은 대부분 코로나 시기를 포함).</p><p><b>유의성</b> 67곳 상관 −0.49 (t = −4.52, 자유도 65, p ≈ 0.00003, 공식으로 낸 95% 구간 −0.65 ~ −0.28). 순위(스피어만) −0.58. <b>순열검정</b>: 20대 값은 그대로 두고 30대 값만 도시 사이에서 무작위로 섞어(두 값의 관계를 일부러 끊음) 상관을 1만 번 계산했더니, −0.49만큼 강한 상관(+0.49 포함)은 1번만 나왔다(p &lt; 0.001). 관계가 없는데 우연히 이만큼 나올 확률이 1,000분의 1도 안 된다는 뜻이다. <b>부트스트랩</b>: 67곳에서 같은 도시를 다시 뽑을 수 있게 67곳을 다시 뽑아 상관을 1만 번 계산하면 가운데 95%가 −0.68 ~ −0.30이었다. 도시 구성이 조금 달랐어도 상관은 이 범위에 있고, 0을 포함하지 않아 늘 음수다. 두 방법 모두 정규분포 가정 없이 데이터만으로 계산했고 공식 값과 거의 같아, 시애틀(+119%) · 라이프치히(+105%) 같은 극단값 때문에 생긴 결과가 아니다. 도시를 하나씩 빼도 −0.53 ~ −0.46, 제외한 6곳을 넣은 73곳도 −0.49였다.</p><p><b>다만</b> 두 방법 모두 도시를 서로 독립으로 본다. 나라째로 다시 뽑아도 95% 구간은 −0.70 ~ −0.32였지만, 나라 평균을 빼고 같은 나라 안 도시끼리만 보면 −0.33(61곳 · 9개국)으로 약해진다. 나라 고정효과를 넣은 회귀에서는 기울기가 −0.125에서 −0.069로 줄었다(p = 0.15, 나라가 15개뿐이라 불안정). 나라별 상관은 영국 −0.82 · 한국 −0.83 · 일본 −0.56 · 독일 −0.24 · 미국 +0.05로, 상관의 일부는 나라 사이의 차이다.</p></aside>
+</section>
+
+<!-- 추가(2026-12-12): 질문 2 표본을 나라별 가장 큰 도시 13곳과 다른 대도시 60곳으로 나눠 봄. 계산 analysis/q2_first_vs_rest.py, 자료 data/rq2_first.js -->
+<section class="sc alt" id="rq2-first" data-sec="rq2">
+  <div class="in fill">
+    <p class="kicker">4 · 질문 2 · 가장 큰 도시 13곳과 다른 대도시 60곳</p>
+    <h2>가장 큰 도시는 다른 대도시보다 <mark data-b="1">도심에 20대가 더 많이 들었고</mark>, <mark data-b="3">런던형</mark>이 많았다</h2>
+    <div class="gside grow" style="grid-template-columns:minmax(0,1fr) 30rem">
+      <figure>
+        <div class="chart" id="r2first"></div>
+        <figcaption>점 하나가 도시 하나(73곳). 이름표가 붙은 찬 점은 나라에서 가장 큰 도시 13곳, 빈 점은 다른 대도시 60곳이고 색은 유형이다. 점선은 유형을 나눈 문턱.</figcaption>
+      </figure>
+      <div class="side-say">
+        <div><p class="tag">도심 20대 순유입률의 중앙값</p><div class="big"><mark data-b="1">+34% 대 +18%</mark></div><p class="small" style="margin:0">가장 큰 도시 13곳 대 다른 대도시 60곳. 차이의 95% 구간은 +0.1 ~ +47.4%p(부트스트랩 1만 회). 도심 20대가 +10% 이상인 곳은 13곳 중 12곳, 60곳 중 41곳이다.</p></div>
+        <p>도심 30대는 가장 큰 도시 13곳 모두에서 빠졌다(다른 대도시는 60곳 중 51곳). 중앙값은 <mark data-b="2">−12.5% 대 −5.5%</mark>였고, 차이의 95% 구간은 −12.4 ~ +2.6%p로 0을 걸쳤다.</p>
+        <p class="fx" data-b="3">30대가 권역 밖으로 나가는 <mark data-b="3">런던형 8곳 중 4곳</mark>이 가장 큰 도시였다(런던 · 뉴욕 · 파리 · 시드니). 가장 큰 도시의 유형은 도쿄형 3 · 서울형 3 · 런던형 4 · 중간 2 · 20대 순유입이 작은 도시 1이고, 다른 대도시는 17 · 13 · 4 · 7 · 19였다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note"><p>가장 큰 도시는 질문 1에서 고른 나라별 가장 큰 도시권과 같은 도시다. 질문 1의 22곳 중 11곳(도쿄 · 서울 · 런던 · 뉴욕 · 파리 · 시드니 · 빈 · 브뤼셀 · 스톡홀름 · 코펜하겐 · 아테네)이 질문 2 표본에 있다. 질문 1에 없는 태국과 필리핀은 방콕과 마닐라를 넣어 13곳이다. 독일과 스페인은 베를린과 마드리드가 표본에 없어 다른 대도시만 있다.</p><p>질문 1은 OECD 도시권 전체의 값이고 질문 2는 도심에서 60km까지의 원이라, 같은 도시라도 재는 범위가 다르다. 13곳뿐이라 구간이 넓다. 13곳만으로 본 도심 20대와 30대 순유입률의 상관은 −0.39(95% 구간 −0.91 ~ +0.17)로, 73곳 전체(−0.49)와 방향이 같다.</p><p>다른 대도시 가운데 런던형은 로스앤젤레스 · 시카고 · 샌프란시스코 · 뮌헨이다. 유형 문턱은 정수 %로 반올림해 적용했다.</p></aside>
+</section>
+
+<section class="sc" id="rq2-g" data-sec="rq2">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 유형별 특징</p>
+    <h2>도심이 처음부터 젊어서 덜 젊어진 것인지 확인했다</h2>
+    <div class="g2">
+      <div>
+        <div class="fbig"><div class="f"><span>도심 나이 g</span>도심(0~15km) 평균연령 − 나라 평균연령 · Δg = g의 10년 변화</div></div>
+        <table style="margin-top:1.3rem">
+          <tr><th>모습</th><th class="n">처음 도심 g</th><th class="n">10년 변화 Δg</th></tr>
+          <tr><td class="tk"><b>도쿄형</b> 20곳</td><td class="n">−0.35세</td><td class="n">−0.51세</td></tr>
+          <tr><td class="se"><b>서울형</b> 16곳</td><td class="n">−1.59세</td><td class="n">−0.38세</td></tr>
+          <tr><td class="ld"><b>런던형</b> 8곳</td><td class="n">−1.69세</td><td class="n"><mark data-b="1"><b>+0.08세</b></mark></td></tr>
+        </table>
+        <p class="src1"><b>근거</b> 출발 수준을 넣고 변화를 보는 수렴 분석(Barro &amp; Sala-i-Martin 1992) · 나라 고정효과를 넣어도 같은 방향</p>
+      </div>
+      <ol class="pts">
+        <li class="dm" data-b="2"><b>회귀에 출발점을 넣어도</b>30대 순유입률의 계수는 <mark data-b="2">−0.35에서 −0.34로</mark> 거의 그대로였다(73곳).<span class="eqk"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">Δ</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0728em;vertical-align:-0.2587em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4413em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.2728em;vertical-align:-0.4587em;"></span><span class="mord underline"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.5813em;"><span class="pstrut" style="height:3em;"></span><span class="underline-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.4413em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2587em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4587em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8694em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.05556em;">γ</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">i</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="hint"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> = 도시(73곳) · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">20</span></span></span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">30</span></span></span></span></span></span></span></span></span></span></span></span> = 도심 20대 · 30대 세대 순유입률(10%p 단위) · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 처음 도심 g · 30대 계수 = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></li>
+        <li class="dm" data-b="2"><b>유형 비교에 출발점을 넣어도</b>런던형과 도쿄형의 차이는 +0.59세에서 +0.51세로 남았다(44곳).</li>
+        <li class="dm" data-b="3"><b>출발점이 비슷한 도심끼리 보아도</b>(처음 g가 −2세보다 젊은 곳) <mark data-b="3">런던형만 늙었다</mark>(+0.23세).</li>
+        <li class="dm" data-b="4"><b>다만</b>처음에 더 젊었던 도심일수록 30대가 더 많이 빠져나간 경향은 있었다(상관 0.31).</li>
+      </ol>
+    </div>
+  </div>
+  <aside class="note"><p><b>계산</b> 73곳 = 도쿄형 20 · 서울형 16 · 런던형 8 · 중간 9 · 20대 유입이 작은 도시 20(기간이나 자료 기준이 다른 13곳 제외). 44곳 = 세 유형. g₀ · Δg는 band_age.csv의 도심 값, 20대 · 30대 순유입률과 유형은 radius_city_types.csv.</p><p>① b₁(20대) −0.15, b₂(30대) −0.35, R² 0.48 → g₀를 넣으면 b₂ −0.34, c −0.02(표준오차 0.03). 나라 더미(나라 고정효과)까지 넣으면 b₂ −0.41, c −0.06(0.04), R² 0.67. ② 유형 더미만: 런던형 +0.59(표준오차 0.21), 서울형 +0.13 → g₀를 넣으면 런던형 +0.51(0.22, 이분산 강건 0.23), 서울형 +0.06. ③ 도쿄형 후쿠오카 · 센다이 · 맨체스터, 서울형 코펜하겐 · 휴스턴 · 댈러스 · 프랑크푸르트 · 스톡홀름 · 말뫼 · 애틀랜타, 런던형 런던 +0.31 · LA +0.90 · 시카고 +0.86 · 뮌헨 −0.58 · 파리 −0.36. ④ 피어슨 0.31, 순위(스피어만) 0.25.</p><p>예: 도쿄 도심 g는 −1.47세에서 −2.94세로, Δg = −1.47세.</p></aside>
+</section>
+
+<section class="sc" id="rq2-circle" data-sec="rq2" data-beats="0">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 3유형별 도심연령</p>
+    <h2 style="margin-bottom:0.6rem">도심(0~15km)은 나라보다 얼마나 젊고, 10년 동안 더 젊어졌나</h2>
+    <div class="fig-key">
+      <span><i class="dk-o"></i>처음 해</span>
+      <span><i class="dk-b"></i>10년 뒤 · 파랑 = 더 젊어짐</span>
+      <span><i class="dk-r"></i>10년 뒤 · 주황 = 덜 젊어짐(나라 쪽으로)</span>
+    </div>
+    <svg class="dumb" viewBox="0 0 990 380" role="img" aria-label="도쿄 서울 런던 도심의 나라 대비 젊음, 처음과 10년 뒤"><line x1="315" y1="28" x2="315" y2="342" stroke="#15213B" stroke-width="2.5" /><text x="315" y="366" text-anchor="middle" font-size="16" fill="#15213B" font-weight="700">0</text><line x1="444" y1="28" x2="444" y2="342" stroke="#D5DCE6" stroke-width="1" stroke-dasharray="4 6"/><text x="444" y="366" text-anchor="middle" font-size="16" fill="#6B7486">−1세</text><line x1="573" y1="28" x2="573" y2="342" stroke="#D5DCE6" stroke-width="1" stroke-dasharray="4 6"/><text x="573" y="366" text-anchor="middle" font-size="16" fill="#6B7486">−2세</text><line x1="702" y1="28" x2="702" y2="342" stroke="#D5DCE6" stroke-width="1" stroke-dasharray="4 6"/><text x="702" y="366" text-anchor="middle" font-size="16" fill="#6B7486">−3세</text><line x1="831" y1="28" x2="831" y2="342" stroke="#D5DCE6" stroke-width="1" stroke-dasharray="4 6"/><text x="831" y="366" text-anchor="middle" font-size="16" fill="#6B7486">−4세</text><line x1="960" y1="28" x2="960" y2="342" stroke="#D5DCE6" stroke-width="1" stroke-dasharray="4 6"/><text x="960" y="366" text-anchor="middle" font-size="16" fill="#6B7486">−5세</text><text x="315" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#15213B">나라 평균</text><text x="960" y="20" text-anchor="end" font-size="15" font-weight="700" fill="#2166ac">나라보다 젊은 도심 →</text><text x="0" y="76" font-size="26" font-weight="800" fill="#2F6FE0">도쿄</text><text x="0" y="100" font-size="15" fill="#6B7486">도쿄형 · 2013→2023</text><line x1="504.3" y1="80" x2="694.1" y2="80" stroke="#2f7fc1" stroke-width="10" stroke-linecap="round" opacity="0.85"/><circle cx="504.3" cy="80" r="11" fill="#fff" stroke="#15213B" stroke-width="3"/><circle cx="694.1" cy="80" r="13" fill="#2f7fc1" stroke="#fff" stroke-width="2.5"/><text x="504.3" y="114" text-anchor="middle" font-size="15" fill="#6B7486" stroke="#F6F8FB" stroke-width="5" paint-order="stroke">처음 −1.47</text><text x="694.1" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#15213B" stroke="#F6F8FB" stroke-width="5" paint-order="stroke">10년 뒤 −2.94세</text><text x="0" y="124" font-size="17" font-weight="800" fill="#2f7fc1">1.47세 더 젊어짐</text><text x="0" y="181" font-size="26" font-weight="800" fill="#C2410C">서울</text><text x="0" y="205" font-size="15" fill="#6B7486">서울형 · 2015→2025</text><line x1="296.5" y1="185" x2="354.6" y2="185" stroke="#2f7fc1" stroke-width="10" stroke-linecap="round" opacity="0.85"/><circle cx="296.5" cy="185" r="11" fill="#fff" stroke="#15213B" stroke-width="3"/><circle cx="354.6" cy="185" r="13" fill="#2f7fc1" stroke="#fff" stroke-width="2.5"/><text x="296.5" y="219" text-anchor="middle" font-size="15" fill="#6B7486" stroke="#F6F8FB" stroke-width="5" paint-order="stroke">처음 +0.14</text><text x="354.6" y="163" text-anchor="middle" font-size="16" font-weight="700" fill="#15213B" stroke="#F6F8FB" stroke-width="5" paint-order="stroke">10년 뒤 −0.31세</text><text x="0" y="229" font-size="17" font-weight="800" fill="#2f7fc1">0.45세 더 젊어짐</text><text x="0" y="286" font-size="26" font-weight="800" fill="#2B8A3E">런던</text><text x="0" y="310" font-size="15" fill="#6B7486">런던형 · 2012→2022</text><line x1="931.6" y1="290" x2="891.6" y2="290" stroke="#d9480f" stroke-width="10" stroke-linecap="round" opacity="0.85"/><circle cx="931.6" cy="290" r="11" fill="#fff" stroke="#15213B" stroke-width="3"/><circle cx="891.6" cy="290" r="13" fill="#d9480f" stroke="#fff" stroke-width="2.5"/><text x="931.6" y="324" text-anchor="middle" font-size="15" fill="#6B7486" stroke="#F6F8FB" stroke-width="5" paint-order="stroke">처음 −4.78</text><text x="891.6" y="268" text-anchor="middle" font-size="16" font-weight="700" fill="#15213B" stroke="#F6F8FB" stroke-width="5" paint-order="stroke">10년 뒤 −4.47세</text><text x="0" y="334" font-size="17" font-weight="800" fill="#d9480f">0.31세 덜 젊어짐</text><text x="225" y="366" text-anchor="end" font-size="14" fill="#6B7486">도심 평균연령 − 나라(세)</text></svg>
+    <p class="say" style="font-size:1.35rem;margin-top:0.6rem">도쿄는 크게 더 젊어졌고, 서울은 나라 수준에서 조금 젊어졌다. 런던은 가장 젊은 도심이지만 10년 동안 <b style="color:#d9480f">나라 쪽으로 돌아왔다(덜 젊어짐)</b>.</p>
+  </div>
+  <aside class="note"><p>각 줄은 그 유형의 대표 도시 하나의 도심(0~15km) 평균연령 − 나라 평균연령이다(21번째 표 · 23번째 3D와 같은 값). 오른쪽으로 갈수록 나라보다 젊다. 15번째 표의 유형 평균은 도쿄형 20곳 −0.35 → −0.86세(Δg −0.51), 서울형 16곳 −1.59 → −1.97세(−0.38), 런던형 8곳 −1.69 → −1.62세(+0.08)로, 방향은 대표 도시와 같다.</p></aside>
+</section>
+
+<section class="sc" id="rq2-bg" data-sec="rq2">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 배경 (7개국 51곳)</p>
+    <h2>30대는 주거비가 낮고 집이 빨리 느는 띠에 더 남았다</h2>
+    <div class="g2">
+      <div>
+        <p class="tag">띠마다 주거비 · 일자리 · 집 크기 · 주택 공급을 나라 = 1로 놓고 보았다</p>
+        <table>
+          <tr><th>유형 중앙값 (나라 = 1)</th><th class="n tk">도쿄형</th><th class="n se">서울형</th><th class="n ld">런던형</th></tr>
+          <tr><td>주거비 도심 → 30~60km</td><td class="n">0.89 → 0.82</td><td class="n">1.45 → 1.04</td><td class="n"><b>2.22</b> → 1.27</td></tr>
+          <tr><td>도심 일자리</td><td class="n">1.07</td><td class="n">1.17</td><td class="n"><b>1.39</b></td></tr>
+          <tr><td>30~60km 주택 공급</td><td class="n">+0.9%</td><td class="n"><b>+5.3%</b></td><td class="n">−1.7%</td></tr>
+        </table>
+        <p class="src1"><b>근거</b> superstar city(Gyourko, Mayer &amp; Sinai 2013) · 공급 제약과 집값(Hilber &amp; Vermeulen 2016) · 도시 구조의 중심지(Anas 외 1998). 나라마다 재는 것이 달라 같은 도시 안의 띠끼리, 같은 나라 안의 도시끼리만 견주었다. <b>주거비 출처는 다음 화면.</b></p>
+      </div>
+      <ol class="pts">
+        <li class="dm" data-b="1"><b>같은 도시 안의 띠끼리</b>30대는 <mark data-b="1">주거비가 낮고(상관 −0.69) 주택이 빨리 느는(+0.54)</mark> 띠에 더 남았다. 20대는 반대 방향이었다.<span class="eqk"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.3058em;vertical-align:-1.73em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5758em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.165em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.165em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.3987em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3013em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.125em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.675em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.165em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">~</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.3987em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3013em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.125em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.675em;"><span></span></span></span></span></span></span></span><span style="top:-3.395em;"><span class="pstrut" style="height:3.165em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.9909em;"><span class="pstrut" style="height:3.165em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1864em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">~</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.73em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">~</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">b</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7622em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="hint"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> = 도시(51곳) · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> = 띠(0~15 · 15~30 · 30~60km) · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> = 처음 해 주거비 · 일자리(로그) 또는 주택 공급 · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span> = 30대 순유입률 · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7178em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7622em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 그 도시 세 띠의 평균</span></li>
+        <li class="dm" data-b="2"><b>같은 나라 안의 도시끼리 (48곳)</b><mark data-b="2">바깥 띠의 주택 공급(+0.79)</mark>과 도심의 일자리 집중(−0.47)이 30대의 행선지와 함께 움직였다. 도심 주거비(−0.31)는 구간이 0을 지나 뚜렷하지 않았다.<span class="eqk"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.3058em;vertical-align:-1.73em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5758em;"><span style="top:-2.11em;"><span class="pstrut" style="height:3.1421em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1421em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.1021em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.6979em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1421em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">~</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.453em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.1021em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewBox="0 0 400000 1944" preserveAspectRatio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.6979em;"><span></span></span></span></span></span></span></span><span style="top:-3.3721em;"><span class="pstrut" style="height:3.1421em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.9679em;"><span class="pstrut" style="height:3.1421em;"></span><span class="mord"><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.0017em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4358em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">~</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.73em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">~</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8623em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6679em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3.35em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">~</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7622em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span><span class="hint"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> = 나라(도시가 3곳 이상인 5개국) · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> = 도시(48곳) · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> = 도심 주거비 · 도심 일자리 또는 30~60km 공급 · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span> = 같은 띠의 30대 순유입률 · <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7178em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">x</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.2222em;"><span class="mord">ˉ</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7622em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.5678em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">ˉ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 그 나라 도시들의 평균 · 구간 = 도시를 다시 뽑는 부트스트랩 95%</span></li>
+        <li class="dm" data-b="3"><b>30대와 아이</b>같은 띠에서 함께 줄었다(상관 0.80, 띠 219개).</li>
+      </ol>
+    </div>
+  </div>
+  <aside class="note"><p><b>계산</b> ① 도시마다 세 띠의 값에서 그 도시의 평균을 빼고(도시 사이 차이를 지움), 띠 값끼리 피어슨 상관을 냈다. 주거비 · 일자리는 처음 해 값의 로그, 주택 공급은 그대로. 같은 방식으로 일자리 −0.56, 20대는 주거비 +0.68 · 일자리 +0.61. ② 도시마다 도심 값에서 그 나라 도시들의 평균을 빼고(나라 사이 차이를 지움) 상관을 냈다. 도시가 3곳 이상인 미국 16 · 일본 13 · 영국 8 · 한국 7 · 호주 4곳. 95% 구간: 도심 주거비 −0.61 ~ +0.08, 도심 일자리 −0.64 ~ −0.29, 30~60km 공급 +0.49 ~ +0.92(도시를 다시 뽑는 부트스트랩 2,000회).</p><p>주거비 = 집값 ÷ 소득(PIR) 또는 월세 ÷ 소득(RIR), 일자리 = 15~64세 1명당 일자리, 집 크기 = 1인당 면적 또는 방 수, 주택 공급 = 띠의 주택 증가 ÷ 나라의 주택 증가 − 1(%). 모두 그 나라 값으로 나눴다. 나라마다 재는 것이 다르다(한국은 ㎡당 집값, 일본은 ㎡당 월세, 영국은 침실 수 등).</p></aside>
+</section>
+
+<section class="sc alt" id="rq2-src" data-sec="rq2">
+  <div class="in">
+    <p class="kicker">4 · 질문 2 · 주거비 자료와 출처</p>
+    <h2>주거비는 나라마다 공식 통계로 계산해 나라 = 1로 나눴다</h2>
+    <p class="small" style="margin:0 0 0.8rem">기초 단위(시군구 · 시정촌 · 지방자치단체 등) 값을 띠 안에 든 넓이와 인구로 가중해 띠 값을 만들고 나라 전체 값으로 나눴다. 출처: 팀 비교 사이트 ‘주거비’ 탭.</p>
+    <table class="srctbl">
+      <tr><th>나라</th><th>집값 ÷ 소득 (PIR)</th><th>월세 ÷ 소득 (RIR)</th><th>해</th></tr>
+      <tr><td><b>한국</b></td><td>아파트 ㎡당 매매가 중위값 ÷ 근로자 1인당 총급여 (국토교통부 실거래가 공개시스템, 국세청 주소지 기준)</td><td>주택 ㎡당 1년 임대료 중위값 ÷ 1인당 총급여. 1년 임대료 = 월세 × 12 + 보증금 × 전월세 전환율 (한국부동산원)</td><td>2016, 2023</td></tr>
+      <tr><td><b>일본</b></td><td>시정촌 집값 공식 통계를 찾지 못함</td><td>빌린 집 ㎡당 월세 ÷ 납세자 1인당 과세 대상 소득 (총무성 주택·토지통계조사)</td><td>2018, 2023 (소득 2018, 2022)</td></tr>
+      <tr><td><b>잉글랜드·웨일스</b></td><td>중위 주택 가격 ÷ 거주지 기준 중위 연소득 (ONS, 지방자치단체)</td><td>민간 임대료 ÷ 민간 임차 가구 중위 소득 (ONS 모형 추정)</td><td>2012, 2022 (임대료 2015/16, 2021/22)</td></tr>
+      <tr><td>미국</td><td>자가 주택 가치 중위값 ÷ 가구 소득 중위값 (센서스국 ACS 5년, 트랙트)</td><td>소득 대비 총임대료 비율 중위값 (ACS 5년, 트랙트)</td><td>2012, 2022</td></tr>
+      <tr><td>호주</td><td>주택담보대출 상환액 중위값 × 12 ÷ 연 가구소득 중위값으로 대신함 (ABS 센서스, 지방정부)</td><td>주당 임대료 중위값 ÷ 주당 가구소득 중위값 (ABS 센서스)</td><td>2016, 2021</td></tr>
+      <tr><td>스페인</td><td>정부 집값 통계를 받지 못함</td><td>㎡당 월 임대료 중위값 ÷ 가구당 순소득 평균 (SERPAVI, INE, 시정촌)</td><td>2015, 2022</td></tr>
+      <tr><td>스웨덴</td><td>단독주택 매매가 평균 ÷ 20~64세 소득 중위값 (SCB, 코뮌)</td><td>없음</td><td>2012, 2022</td></tr>
+      <tr><td>덴마크</td><td>단독주택 평가 시장가치 평균 ÷ 가처분소득 평균 (Statbank, 코뮌)</td><td>없음</td><td>2012, 2022</td></tr>
+      <tr><td>벨기에</td><td>단독주택(아파트 제외) 매매가 중위값 ÷ 신고 1건당 순과세소득 평균 (Statbel, 코뮌)</td><td>없음</td><td>2012, 2022</td></tr>
+    </table>
+    <p class="small" style="margin:0.7rem 0 0">한국의 소득은 가구가 아니라 근로자 1인당 값이다. 일본은 기초 단위 약 1,907곳 중 약 1,050곳에만 월세 값이 있다.</p>
+  </div>
+</section>
+
+<!-- ============ 5. 세 도시 ============ -->
+<section class="sc" id="s-story" data-sec="cities" data-beats="8">
+  <div class="in top">
+    <p class="kicker">5 · 세 도시를 따라가며 · 누를 때마다 다음 단계</p>
+    <h2 style="font-size:2.25rem;margin-bottom:1rem">도쿄 · 서울 · 런던: 20대는 모두 도심으로, 30대의 행선지는 달랐다</h2>
+    <div class="story">
+      <div class="left">
+        <ol class="stepnav"><li>세 도시 20대</li><li>도쿄 20대</li><li>도쿄 30대</li><li>서울 20대</li><li>서울 30대</li><li>서울 아이</li><li>런던 20대</li><li>런던 30대</li><li>런던 아이</li></ol>
+        <div class="step" data-city="세 도시" data-coh="10대→20대"><div>
+          <p class="who">세 도시 · 20대 (10대 → 20대)</p>
+          <h3>20대는 세 도시 모두 도심으로 들어왔다</h3>
+          <p>도심의 20대 순유입률은 도쿄 <mark class="k"><b>+84%</b></mark>, 서울 <mark class="k"><b>+27%</b></mark>, 런던 <mark class="k"><b>+65%</b></mark>였다. 나라 전체로 보면 20대는 수도로 모였고, 일본 시정촌의 93% · 한국 시군의 81% · 영국 지방자치단체의 83%에서는 빠져나갔다(2015→2025).</p>
+        </div></div>
+        <div class="step" data-city="도쿄" data-coh="10대→20대"><div>
+          <p class="who tk">도쿄 · 20대 (10대 → 20대) · 2013→2023</p>
+          <h3>도쿄는 <mark class="k">도심에 가까울수록</mark> 20대가 더 많이 들어왔다</h3>
+          <div class="bars" data-city="도쿄" data-coh="10대→20대" data-dom="100" data-title="20대 순유입률"></div>
+          <p>도심(0~15km)에 20대 55.7만 명이 순유입했고(+84%), 15~30km +30%, 30~60km +2%로 중심에서 멀수록 줄었다. 60km 안 전체로도 +29%였다.</p>
+        </div></div>
+        <div class="step" data-city="도쿄" data-coh="30대→40대"><div>
+          <p class="who tk">도쿄 · 도쿄형 · 2013→2023</p>
+          <h3>도쿄의 30대는 <mark class="k">도심 가까이에 남았다</mark></h3>
+          <div class="bars" data-city="도쿄" data-coh="30대→40대" data-dom="30" data-title="30대 순유입률"></div>
+          <p>20대 100명이 들어올 때 30대는 <mark class="k">8명꼴</mark>로 나갔다(20대 55.7만 명 순유입, 30대 4.5만 명 순유출). 15~30km와 30~60km의 주거 연면적이 나라보다 4.7%, 4.4% 더 늘었다(2018→2023). 도심은 나라보다 1.47세 젊다가 2.94세 젊어졌다. 전국 지도에서도 도쿄도의 30대는 −2%로 거의 그대로였고, 30대가 가장 많이 늘어난 시정촌 10곳 중 8곳이 도쿄역 60km 안이었다.</p>
+        </div></div>
+        <div class="step" data-city="서울" data-coh="10대→20대"><div>
+          <p class="who se">서울 · 20대 (10대 → 20대) · 2015→2025</p>
+          <h3>서울은 도심과 <mark class="k">30~60km</mark>에 20대가 들어왔다</h3>
+          <div class="bars" data-city="서울" data-coh="10대→20대" data-dom="100" data-title="20대 순유입률"></div>
+          <p>도심(0~15km)에 20대 27.1만 명이 순유입했다(+27%). 15~30km는 −3%로 나라와 비슷했고, 30~60km는 +12%로 다시 늘었다.</p>
+        </div></div>
+        <div class="step" data-city="서울" data-coh="30대→40대"><div>
+          <p class="who se">서울 · 서울형 · 2015→2025</p>
+          <h3>서울의 30대는 도심을 떠나 <mark class="k">30~60km 수도권</mark>으로 갔다</h3>
+          <div class="bars" data-city="서울" data-coh="30대→40대" data-dom="30" data-title="30대 순유입률"></div>
+          <p>20대 27.1만 명이 들어오는 동안 30대 26.6만 명이 나갔고(교환 비율 98%), 그중 <mark class="k">77%</mark>인 20.3만 명을 15~60km가 받았다. 30~60km의 주택 수는 나라보다 16.9% 더 늘었고, 도심은 6.7% 덜 늘었다(2015→2025). 전국으로 보면 30대가 늘어난 시군의 증가분 중 70%가 서울시청 60km 안(화성 · 하남 · 김포 · 시흥 등)이었다.</p>
+        </div></div>
+        <div class="step" data-city="서울" data-coh="0~9세→10대"><div>
+          <p class="who se">서울 · 아이 (0~9세 → 10대)</p>
+          <h3>아이도 <mark class="k">같은 방향</mark>으로 움직였다</h3>
+          <div class="bars" data-city="서울" data-coh="0~9세→10대" data-dom="30" data-title="아이 순유입률"></div>
+          <p>도심에서 줄고 30~60km에서 늘어, 30대가 가족과 함께 옮겨 간 것으로 읽힌다. 도심 평균연령은 나라보다 0.14세 많다가 0.31세 적어지는 데 그쳤다. 전국으로 보아도 아이가 늘어난 시군의 증가분 중 62%가 서울시청 60km 안이었다.</p>
+        </div></div>
+        <div class="step" data-city="런던" data-coh="10대→20대"><div>
+          <p class="who ld">런던 · 20대 (10대 → 20대) · 2012→2022</p>
+          <h3>런던은 20대가 <mark class="k">도심에만</mark> 몰렸다</h3>
+          <div class="bars" data-city="런던" data-coh="10대→20대" data-dom="100" data-title="20대 순유입률"></div>
+          <p>도심(0~15km)에 20대 39.4만 명이 순유입했지만(+65%), 15~30km −5%, 30~60km −14%로 바깥 띠에서는 20대가 빠져나갔다.</p>
+        </div></div>
+        <div class="step" data-city="런던" data-coh="30대→40대"><div>
+          <p class="who ld">런던 · 런던형 · 2012→2022</p>
+          <h3>런던의 30대는 <mark class="k">권역 밖으로</mark> 나갔다</h3>
+          <div class="bars" data-city="런던" data-coh="30대→40대" data-dom="30" data-title="30대 순유입률"></div>
+          <p>20대 39.4만 명이 들어오는 동안 30대 26.0만 명이 나갔고(66%), 15~60km가 받은 것은 <mark class="k">27%</mark>였다. 2019년 런던을 순으로 떠난 30~49세 6.1만 명 중 40%가 60km 밖으로 갔다(영국 통계청 이동 자료). 30~60km의 침실 수는 나라와 거의 같게 늘었다(+0.4%). 전국 지도에서는 지방자치단체 299곳 중 242곳에서 30대가 늘었고, 그 증가분의 48%가 런던에서 150km 넘게 떨어진 곳이었다.</p>
+        </div></div>
+        <div class="step" data-city="런던" data-coh="0~9세→10대"><div>
+          <p class="who ld">런던 · 아이 (0~9세 → 10대)</p>
+          <h3>아이도 도심에서 빠지고, <mark class="k">60km 안 전체로도 줄었다</mark></h3>
+          <div class="bars" data-city="런던" data-coh="0~9세→10대" data-dom="30" data-title="아이 순유입률"></div>
+          <p>도심 평균연령은 세 도시 중 가장 젊지만(나라보다 4.78세), 10년 사이 4.47세로 오히려 덜 젊어졌다. 전국으로 보면 아이가 늘어난 곳의 증가분 중 61%가 런던에서 150km 넘게 떨어진 곳이었다.</p>
+        </div></div>
+      </div>
+      <div class="right">
+        <div class="story-cap"><span class="t" id="storyT"></span><div class="ix-legend" id="storyLeg"></div></div>
+        <div class="ix-map" id="storymap"></div>
+        <p class="ix-note" style="margin:0">색 = 기초 단위(일본 시정촌 · 한국 시군 · 영국 지방자치단체)마다 그 세대가 나라 기준보다 더 남은 곳(파랑, 들어옴)과 덜 남은 곳(빨강, 나감). 굵은 테두리 = 수도 단위(도쿄도 · 서울 · 그레이터 런던은 하나), 점선 원 = 중심(도쿄역 · 서울시청 · 채링크로스)에서 60km. 도시 단계에서는 나라 전체를 보인 뒤 그 도시로 확대하고, 창을 둘로 나눠 왼쪽 20대 · 오른쪽 30대(아이 단계는 30대 · 아이)를 같은 색 기준으로 나란히 보이며 0~15 · 15~30 · 30~60km 띠 원을 얹는다. 테두리 친 창이 지금 단계의 세대다. 띠 색과 숫자는 그 띠의 세대 순유입률(왼쪽 막대와 같은 값, 각 도시의 기간)이고, 바탕의 기초 단위 지도는 모두 2015→2025이다. ‘증가분’은 그 세대가 늘어난 단위들의 순유입 추정 합이고, 거리는 단위 중심까지다. 일본은 오키나와 등 먼 섬을 그리지 않았다. 자료: 팀 비교 사이트(각국 통계청).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sc alt" id="cities-units" data-sec="cities">
+  <div class="in fill">
+    <p class="kicker">5 · 세 도시 · 기초 단위 지도 (2015→2025)</p>
+    <h2>행정 단위로 보아도 같았다: 서울시의 30대 <mark data-b="1">−17%</mark>, 그레이터 런던 <mark data-b="2">−21%</mark></h2>
+    <figure class="grow">
+      <div class="ix-row">
+        <div class="ix-map" id="r2unitmap"></div>
+        <div class="ix-side">
+          <div class="seg" id="r2unitcity"></div>
+          <div class="seg" id="r2unitmet"></div>
+          <div class="ix-legend" id="r2unitlegend"></div>
+          <div id="r2unittbl"></div>
+          <div class="ix-info" id="r2unitinfo"><h4>지역에 마우스를 올려 보세요</h4>그 지역의 세대 순유입률과 평균연령 차가 나온다.</div>
+        </div>
+      </div>
+      <figcaption>서울시의 30대가 가장 많이 간 곳은 30~60km 경기 시들(하남 · 양주 · 김포 · 화성). 런던 바깥은 거리와 거의 상관없이 +7~13%, 도쿄도와 주변은 ±3% 안. 단위: 한국 시군, 일본 시정촌(도쿄도는 하나), 영국 지방자치단체(그레이터 런던은 하나).</figcaption>
+    </figure>
+  </div>
+  <aside class="note"><p>거리 띠는 넓이 비율로 나눈 값이라, 실제 행정 단위에서도 같은 모습이 보이는지 확인하려고 팀 비교 사이트의 기초 단위 지도를 함께 보았다. 수도는 하나의 단위(서울, 도쿄도, 그레이터 런던)이고, 표는 단위의 중심점까지 거리로 묶은 인구 가중 평균이다. 지도는 중심에서 150km(일본 130km) 안.</p></aside>
+</section>
+
+<section class="sc" id="cities-cmp" data-sec="cities">
+  <div class="in">
+    <p class="kicker">5 · 세 도시를 나란히 놓으면</p>
+    <h2>도심의 월세 부담은 비슷했고, 집이 늘어난 곳과 30대가 간 곳이 달랐다</h2>
+    <table class="cmp">
+      <tr><th></th><th class="tk">도쿄</th><th class="se">서울</th><th class="ld">런던</th></tr>
+      <tr><td>도심 월세 부담<br><span class="small">월세 ÷ 소득, 나라 = 1</span></td><td><mark data-b="1">1.28</mark> (2023)</td><td><mark data-b="1">1.35</mark> (2023)</td><td><mark data-b="1">1.44</mark> (2021/22)</td></tr>
+      <tr><td>집이 늘어난 곳<br><span class="small">15~30 · 30~60km, 나라 대비</span></td><td><b><mark data-b="2">+4.7% · +4.4%</mark></b><br><span class="small">가까운 띠 (연면적)</span></td><td>+1.4% · <b><mark data-b="2">+16.9%</mark></b><br><span class="small">30~60km (주택 수)</span></td><td><mark data-b="2">−1.7% · +0.4%</mark><br><span class="small">거의 늘지 않음 (침실 수)</span></td></tr>
+      <tr><td>30대가 간 곳</td><td><b><mark data-b="3">도심 가까이</mark></b><br><span class="small">교환 비율 8%</span></td><td><b><mark data-b="3">30~60km 수도권</mark></b><br><span class="small">권역 흡수율 77%</span></td><td><b><mark data-b="3">권역 밖</mark></b><br><span class="small">권역 흡수율 27%</span></td></tr>
+      <tr><td>도심 평균연령 − 나라</td><td><mark data-b="4">−1.47 → −2.94세</mark></td><td><mark data-b="4">+0.14 → −0.31세</mark></td><td><mark data-b="4">−4.78 → −4.47세</mark></td></tr>
+    </table>
+    <p class="srcnote" style="margin-top:0.9rem"><b>도심 월세 부담의 출처</b> · 도심(0~15km) 값 ÷ 그 나라 전체 값. 나라마다 재는 방식이 달라 대략적인 비교로 읽는다.<br>
+      <b>도쿄</b> 빌린 집 ㎡당 월세 ÷ 납세자 1인당 과세 대상 소득 (총무성 주택·토지통계조사 2023, 소득 2022) ·
+      <b>서울</b> 주택 ㎡당 1년 임대료 중위값 ÷ 근로자 1인당 총급여 (국토교통부 실거래가, 국세청, 한국부동산원 전월세 전환율, 2023) ·
+      <b>런던</b> 민간 임대료 ÷ 민간 임차 가구 중위 소득 (영국 통계청 ONS 모형 추정, 2021/22). 주택 증가는 나라마다 재는 것이 달라(일본 연면적, 한국 주택 수, 영국 침실 수) 같은 도시 안의 띠끼리 읽는다.</p>
+  </div>
+</section>
+
+<section class="sc dark" id="cities-ans" data-sec="cities">
+  <div class="in">
+    <p class="kicker">질문 2에 대해 보인 것</p>
+    <p class="say">20대는 세 도시 모두 도심으로 들어왔지만, <mark data-b="1">30대가 간 곳</mark>은 달랐다. 도쿄는 도심 가까이에 남았고, 서울은 30~60km 수도권으로, 런던은 권역 밖으로 나갔다. 도심의 월세 부담은 세 도시가 비슷했고(나라의 1.3~1.4배), 차이는 <mark data-b="2">바깥 어디에 집이 늘었는지</mark>와 함께 나타났다.</p>
+    <p class="next fx" data-b="3">73곳 전체에서도 도심에 20대가 많이 드는 도시일수록 30대가 더 많이 빠졌고, 이 관계는 <mark data-b="3">도심의 출발점을 함께 놓고 보아도 남았다</mark>.</p>
+  </div>
+</section>
+
+<!-- ============ 6. 세 유형 한눈에 (입체) ============ -->
+<section class="sc" id="s-3d" data-sec="types" data-beats="6">
+  <div class="in fill">
+    <p class="kicker">6 · 세 유형 한눈에 · 입체로 보기</p>
+    <h2 style="font-size:2.2rem;margin-bottom:0.8rem">나라와 견준 ‘젊음’은 도시 안 어디에 있고, 어디로 가는가</h2>
+    <div id="yt3d" class="noclick" aria-label="도쿄 서울 런던의 거리 띠별 젊음을 높이로 쌓은 입체 그림"></div>
+    <div class="yrow">
+      <p class="ystep"><mark data-b="1">① 10년 뒤 단의 높이</mark> → <mark data-b="2">② 20대는 세 도시 모두 도심으로</mark> → ③~⑤ 30대는 어디로</p>
+      <div class="yt-key">
+        <span><i class="h"></i>단의 높이·파랑 = 나라보다 몇 세 젊은가</span>
+        <span><i class="o"></i>주황빛 = 나라보다 늙음</span>
+        <span><i class="g"></i>점선 = 처음 해</span>
+        <span><i class="d" style="background:#1f5fd6"></i>20대 <i class="d" style="background:#e8590c"></i>30대 · 점 ≈ 1만 명</span>
+      </div>
+    </div>
+    <div class="ycities">
+      <div class="ycity tk dm" data-b="3"><b class="n tk">도쿄 · 젊음이 권역 안에 쌓인다</b>30대도 권역 안에 머물러 <mark data-b="3">도심과 15~30km가 함께 젊어졌다</mark><br><span class="s">도심 −1.47 → −2.94 · 15~30km −2.14 → −2.39 · 30~60km는 나라와 비슷(+0.08)</span></div>
+      <div class="ycity se dm" data-b="4"><b class="n se">서울 · 젊음이 바깥 띠에 있다</b>도심의 30대가 30~60km로 옮겨 <mark data-b="4">가장 젊은 곳은 바깥 띠</mark><br><span class="s">30~60km −2.26 · 15~30km −0.73 · 도심 −0.31세</span></div>
+      <div class="ycity ld dm" data-b="5"><b class="n ld">런던 · 젊음이 권역 밖으로 나간다</b>20대가 도심을 채우지만 <mark data-b="5">30대와 아이는 60km 밖으로</mark><br><span class="s">도심 −4.78 → −4.47세(덜 젊어짐) · 60km 안 30대 −8%, 아이 −7%</span></div>
+    </div>
+    <p class="ysum fx" data-b="6">같은 ‘젊은 대도시’라도 젊음이 <mark data-b="6">쌓이는 곳 · 옮겨 가는 곳 · 빠져나가는 곳</mark>이 달랐다.</p>
+    <p class="small" style="margin:0.4rem 0 0">그림을 끌면 돌려 볼 수 있다(두 번 누르면 원래 시점). 숫자 = 띠 평균연령 − 나라 평균연령(세). 자료: 각국 통계청 기초 단위 연령별 인구(팀 비교 사이트에서 계산).</p>
+  </div>
+  <aside class="note"><p>점은 1만 명 단위로 반올림한 순이동이다. 30대의 행선지 몫은 권역 흡수율(15~60km가 받은 몫)과 띠별 30대 순유입률로 나눴다.</p><p>처음 화면은 처음 해(도쿄 2013 · 서울 2015 · 런던 2012)의 높이다. 누를 때마다: ① 10년 뒤 높이로 바뀜(점선은 처음 해) ② 20대 점이 세 도시 도심으로 ③ 도쿄 확대, 30대 4만 명은 권역 안 띠로 ④ 서울 확대, 30대 27만 명 중 20만 명은 15~60km(대부분 30~60km), 7만 명은 60km 밖 ⑤ 런던 확대, 30대 26만 명 중 7만 명만 15~60km, 19만 명은 60km 밖 ⑥ 셋을 함께.</p><p>도쿄의 30~60km는 10년 사이 나라와 비슷해졌다(−0.57 → +0.08세). ‘권역 안에 쌓인다’는 30대가 도심과 가까운 띠에 머물러 60km 안 전체의 30대가 줄지 않았다(+0.5%)는 뜻이다.</p></aside>
+</section>
+
+<!-- ============ 7. 해석 ============ -->
+<section class="sc alt" id="interp" data-sec="interp">
+  <div class="in">
+    <p class="kicker">7 · 두 질문에 대한 해석 · 질문 1</p>
+    <h2>세계적인 대도시는 계속해서 20대를 끌어들이지만, 지속적이진 못하다</h2>
+    <div class="gside l">
+      <div class="seen2"><p class="tag">보인 것</p>나라에서 가장 큰 도시 22곳은 21곳이 나라보다 젊었고, 15곳이 10년 동안 더 젊어졌다. 다른 대도시까지 넣은 110곳에서는 89곳이 나라보다 젊었지만, 10년 동안 차이가 더 벌어진 곳은 46곳이었다(그대로 46 · 늙어 감 18). 처음 해 격차와 10년 변화 사이의 기울기는 −0.015로 0에 가까웠고, 같은 나라 안에서도 판정이 갈렸다.<p class="small" style="margin:0.8rem 0 0">모두 상관과 비교 수준의 관찰이라, 원인을 밝힌 것이 아니라 ‘이렇게 읽을 수 있다’는 해석이다.</p></div>
+      <ol class="pts">
+        <li class="dm" data-b="1"><b>‘나라보다 젊다’와 ‘나라보다 젊어진다’는 다른 이야기였다</b>‘젊다’는 한 해에 찍은 사진(2023년에 나라보다 젊은가)이고, ‘젊어진다’는 10년 동안의 변화(나라와의 차이가 더 벌어졌는가)다. 반에서 키가 큰 학생과 올해 키가 많이 자란 학생이 같은 사람이 아닐 수 있는 것과 같다. 2023년에 나라보다 젊은 도시권은 110곳 중 89곳으로 흔했지만, 10년 사이 차이가 더 벌어진 곳은 46곳으로 절반이 안 되었다. ‘대도시는 청년을 끌어들여 젊어진다’는 익숙한 그림은 <mark data-b="1">한 해의 사진으로는 맞아 보였지만</mark>, 10년의 변화로 보면 일부 도시에만 맞았다.</li>
+        <li class="dm" data-b="2"><b>처음의 젊음이 그 뒤의 변화를 정하지는 않았다</b>쏠림도 수렴도 뚜렷하지 않았다(기울기 −0.015, 95% 구간 −0.13 ~ +0.10). <mark data-b="2">출발점보다 그 뒤 10년 동안 도시 안에서 일어난 일</mark>이 더 크게 작용한 것으로 보였다.</li>
+        <li class="dm" data-b="3"><b>나라 전체의 고령화만으로는 설명되지 않았다</b>16개국 중 10개국에서 판정이 섞였고, 수도와 2티어 도시의 판정이 모두 같은 나라는 23개국 중 12개국이었다. <mark data-b="3">같은 나라 안에서도 도시마다 다른 길</mark>을 갔다.</li>
+              </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sc" id="interp-2a" data-sec="interp">
+  <div class="in">
+    <p class="kicker">7 · 두 질문에 대한 해석 · 질문 2 ①</p>
+    <h2>대도시의 ‘젊음’은 상태라기보다 <mark data-b="1">흐름의 결과</mark>로 보였다</h2>
+    <div class="g2">
+      <div>
+        <p class="say" style="font-size:1.4rem">‘도심이 젊다’는 것은 어느 한 해에 찍은 <mark data-b="2">사진</mark>과 같다. 사진 속 모습이 10년 동안 같아도, 사진 안의 사람은 계속 바뀔 수 있다.</p>
+        <div class="box fx" data-b="3">
+          <p class="tag">런던 도심 · 2012→2022</p>
+          <ul class="read w">
+            <li><b>−4.78 → −4.47세</b><span>10년 내내 나라보다 4.5세 넘게 젊었다</span></li>
+            <li><b>30대 −25%</b><span>나라 기준보다 덜 남았다(나감)</span></li>
+            <li><b>아이 −15%</b><span>아이도 함께 덜 남았다</span></li>
+            <li><b>20대 +65%</b><span><mark data-b="3">계속 들어와 빈자리를 채웠다</mark></span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="analogy fx" data-b="4"><b>대학가를 떠올리면 쉽다.</b> 대학가는 10년 뒤에 가 보아도 20대로 붐비지만, 그때의 20대는 10년 전과 다른 사람들이다. 해마다 신입생이 들어오고 졸업생이 떠나기 때문에 <mark data-b="4">‘늘 젊은 동네’</mark>로 남는다. 런던 도심의 젊음도 이처럼 20대가 들어오고 30대가 나가는 흐름이 만든 모습으로 읽었다.</div>
+        <div class="flowcmp fx" data-b="5">
+          <div class="a"><b class="t tk">도쿄 · 사람이 남아서 젊어짐</b>30대가 도심 가까이 머물러(−3%) 들어온 20대가 쌓였고, 도심이 실제로 더 젊어졌다(나라보다 −1.47 → −2.94세).</div>
+          <div class="b"><b class="t ld">런던 · 사람이 바뀌며 젊게 유지됨</b>20대가 들어오고 30대와 아이가 나가, 여전히 젊지만 조금 덜 젊어졌다(−4.78 → −4.47세).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sc alt" id="interp-2b" data-sec="interp">
+  <div class="in">
+    <p class="kicker">7 · 두 질문에 대한 해석 · 질문 2 ②~④</p>
+    <h2>30대가 어디로 가는지는 바깥 띠의 집과 함께 갈렸다</h2>
+    <ol class="pts" style="counter-reset:p 1">
+      <li class="dm" data-b="1"><b>30대의 행선지는 도심보다 바깥 띠에 집이 늘었는지와 함께 갈렸다</b>도심 월세 부담은 세 도시가 비슷했지만(나라의 1.28~1.44배), 집이 늘어난 곳은 달랐다(도쿄 가까운 띠 · 서울 30~60km · 런던 거의 없음). 같은 나라 안 도시끼리도 <mark data-b="1">바깥 띠의 주택 공급과 30대의 행선지</mark>가 함께 움직였다(상관 +0.79). 도심의 공급 제약을 다룬 superstar city 논의(Gyourko 외 2013)를 바깥 띠까지 넓혀 볼 여지가 있다. 다만 상관 수준의 관찰이다.</li>
+      <li class="dm" data-b="2"><b>에스컬레이터 지역과 닮은 모습이 보였다</b>처음에 더 젊었던 도심일수록 30대가 더 많이 빠져나갔다(상관 0.31). 젊을 때 중심으로 들어와 경력을 쌓고, 나이가 들면 바깥으로 떠나는 <mark data-b="2">‘에스컬레이터 지역’</mark>(Fielding 1992)의 모습과 닮았다.</li>
+      <li class="dm" data-b="3"><b>서울형의 ‘받아 줌’은 수도권 바깥 띠의 공급에 기대어 있었다</b>서울 도심이 내보낸 30대의 77%를 15~60km가 받아, 60km 안 전체로는 30대가 거의 줄지 않았다(−1.6%). 30~60km 주택 수가 나라보다 16.9% 더 늘어난 것과 함께 나타났다. 런던 · 뉴욕 · 시드니 · 멜버른은 뒤 5년에 서울형에서 런던형으로 바뀌었는데, <mark data-b="3">바깥 공급이 줄면 서울도 같은 쪽으로 움직일지</mark>는 지켜볼 질문으로 남는다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 8. 한계와 다음 연구 ============ -->
+<section class="sc alt" id="limits" data-sec="limits">
+  <div class="in">
+    <p class="kicker">8 · 한계와 다음 연구</p>
+    <div class="g2">
+      <div>
+        <h2 style="font-size:2.3rem">한계</h2>
+        <ul class="also">
+          <li class="dm" data-b="1"><b>분석 수준</b>: 상관과 단순 회귀 수준의 탐색이며 원인을 입증하지 않는다. 유형 44곳, 배경 51곳으로 도시 수가 적고, 미국과 일본 도시가 결과에 많이 기여한다.</li>
+          <li class="dm" data-b="1"><b>지표와 경계</b>: 부양비는 분모가 15~64세라 20대 유입만으로도 낮아진다. OECD 도시권, 행정 시, 60km 원은 서로 범위가 다르다. 유형 문턱은 임시값이다.</li>
+          <li class="dm" data-b="1"><b>자료</b>: 주거비와 주택 공급의 정의가 나라마다 다르고, 시점이 1~5년 어긋난다. 뒤 5년은 코로나 시기를 포함한다.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="font-size:2.3rem">다음 연구</h2>
+        <ul class="also">
+          <li class="dm" data-b="2">가구 구성, 통근 시간, 주택 건축 시기를 더한다.</li>
+          <li class="dm" data-b="2">서울과 도쿄도 런던처럼 구 단위 이동(출발지 · 도착지) 지도를 만든다.</li>
+          <li class="dm" data-b="2">기간을 20년으로 늘려 서울형에서 런던형으로 바뀌는 과정을 따라간다. 바깥 띠의 주택 공급이 줄어든 뒤 서울의 30대가 어디로 가는지가 지켜볼 점이다.</li>
+          <li class="dm" data-b="2">프랑스 · 독일 · 캐나다의 주거비와 미국의 주택 유형 자료를 더해 도시 수를 늘린다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 논의 : 발표자가 직접 적는 칸 ============ -->
+<section class="sc" id="discuss" data-sec="discuss">
+  <div class="in">
+    <p class="kicker">9 · 논의</p>
+    <h2>해석과 논의점</h2>
+    <div class="blanks">
+      <div class="blank">
+        <h3>해석</h3>
+        <!-- ▼ 여기에 직접 적는다. 예: <p>문장</p> 또는 <ul><li>항목</li></ul> -->
+        <p class="blank-hint">(발표자가 직접 작성)</p>
+        <!-- ▲ 여기까지. 다 적은 뒤 위의 (발표자가 직접 작성) 줄은 지워도 된다 -->
+      </div>
+      <div class="blank">
+        <h3>논의점</h3>
+        <!-- ▼ 여기에 직접 적는다. 예: <p>문장</p> 또는 <ul><li>항목</li></ul> -->
+        <p class="blank-hint">(발표자가 직접 작성)</p>
+        <!-- ▲ 여기까지. 다 적은 뒤 위의 (발표자가 직접 작성) 줄은 지워도 된다 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 참고문헌 ============ -->
+<section class="sc alt" id="refs" data-sec="refs">
+  <div class="in">
+    <p class="kicker">참고문헌과 자료</p>
+    <h2 style="font-size:2.2rem">참고문헌</h2>
+    <ol class="refs">
+      <li>Anas, A., Arnott, R. &amp; Small, K. (1998). Urban spatial structure. <i>Journal of Economic Literature</i>, 36(3).</li>
+      <li>Barro, R. &amp; Sala-i-Martin, X. (1992). Convergence. <i>Journal of Political Economy</i>, 100(2).</li>
+      <li>Champion, A. G. (2001). A changing demographic regime and evolving polycentric urban regions. <i>Urban Studies</i>, 38(4).</li>
+      <li>Clark, C. (1951). Urban population densities. <i>Journal of the Royal Statistical Society A</i>, 114.</li>
+      <li>Fielding, A. (1992). Migration and social mobility: South East England as an escalator region. <i>Regional Studies</i>, 26(1).</li>
+      <li>Gyourko, J., Mayer, C. &amp; Sinai, T. (2013). Superstar cities. <i>AEJ: Economic Policy</i>, 5(4).</li>
+      <li>Harvey, D. (1989). From managerialism to entrepreneurialism. <i>Geografiska Annaler B</i>, 71(1).</li>
+      <li>Hilber, C. &amp; Vermeulen, W. (2016). The impact of supply constraints on house prices in England. <i>Economic Journal</i>, 126.</li>
+      <li>Kashnitsky, I., de Beer, J. &amp; van Wissen, L. (2017). Decomposition of regional convergence in population aging across Europe. <i>Genus</i>, 73.</li>
+      <li>Kulu, H. &amp; Boyle, P. (2009). High fertility in city suburbs. <i>European Journal of Population</i>, 25.</li>
+      <li>Moos, M. 외 (2019). <i>Cities</i>, 93.</li>
+      <li>OECD (2012). <i>Redefining “Urban”: A New Way to Measure Metropolitan Areas</i>.</li>
+      <li>OECD (2024). <i>Regions and Cities at a Glance 2024</i>.</li>
+      <li>OECD Regions, cities and local areas database: Dependency ratio (Cities and FUAs; Regions).</li>
+      <li>Preston, S., Himes, C. &amp; Eggers, M. (1989). Demographic conditions responsible for population aging. <i>Demography</i>, 26(4).</li>
+      <li>Rogers, A. &amp; Castro, L. (1981). <i>Model Migration Schedules</i>. IIASA RR-81-30.</li>
+      <li>Swyngedouw, E., Moulaert, F. &amp; Rodriguez, A. (2002). Neoliberal urbanization in Europe. <i>Antipode</i>, 34(3).</li>
+      <li>United Nations (1970). <i>Methods of Measuring Internal Migration</i> (Manual VI).</li>
+      <li>van den Berg, L. et al. (1982). <i>Urban Europe: A Study of Growth and Decline</i>.</li>
+    </ol>
+    <p class="small" style="margin-top:1.2rem">자료: OECD Regions and Cities 데이터베이스, 각국 통계청 기초 단위 연령별 인구와 주거·일자리·주택 통계(팀 비교 사이트에서 계산; 주거비는 국토교통부 · 국세청 · 한국부동산원, 일본 총무성, 영국 ONS, 미국 센서스국 ACS 등), 영국 통계청(ONS) 지방자치단체 간 이동. 지도 경계: Natural Earth(world-atlas), 팀 비교 사이트. 배경 지도 © OpenStreetMap contributors © CARTO. 3D: three.js (MIT).</p>
+  </div>
+</section>
+</main>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/echarts.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="lib/three/three.min.js"></script>
+<script src="lib/three/OrbitControls.js"></script>
+<script src="data/world50m.js"></script>
+<script src="data/rq1_world.js"></script>
+<script src="data/rq1_core.js"></script>
+<script src="data/rq2_types.js"></script>
+<script src="data/rq2_bands.js"></script>
+<script src="data/units_geo.js"></script>
+<script src="data/nation_units.js"></script>
+<script src="js/interactive_v3.js"></script>
+<script src="data/rq1_largest.js"></script>
+<script src="data/rq1_largest_more.js"></script>
+<script src="js/rq1_largest.js"></script>
+<script src="data/rq2_first.js"></script>
+<script src="js/rq2_first.js"></script>
+<script src="js/three3d.js"></script>
+<script src="js/present.js"></script>
+</body>
+</html>
